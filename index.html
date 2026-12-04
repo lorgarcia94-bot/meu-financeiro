@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meu Financeiro Cloud Pocket | V1.7</title><style>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meu Financeiro | V3.7 — Transferências e faturas</title><style>
 :root{font-family:system-ui,-apple-system,Segoe UI,Arial;color:#eaf1fb;background:#0a1220}*{box-sizing:border-box}body{margin:0}header{padding:24px 5%;background:#101d30;border-bottom:1px solid #263a53}.wrap{max-width:1200px;margin:auto;padding:22px 20px 65px}h1{margin:0;font-size:26px}h2{font-size:20px}small,.muted{color:#9fb1c9}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.nav button,.btn{border:1px solid #38546f;background:#1c304a;color:#e9f3ff;padding:10px 15px;border-radius:9px;cursor:pointer}.nav .sel,.btn.main{background:#377cdb;border-color:#377cdb;color:white}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{border:1px solid #2b405c;border-radius:14px;background:#142237;padding:18px;margin-bottom:16px}.card label{display:block;color:#aabbd0;font-size:12px}.card strong{display:block;margin-top:6px;font-size:23px}.green{color:#74e6b7}.red{color:#ffa5a5}.notice{background:#1d334c;border-left:3px solid #75a7ee;padding:12px 15px;border-radius:8px;font-size:13px;margin:16px 0;line-height:1.5}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0}.toolbar div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}input,select{font:inherit;padding:9px 10px;border:1px solid #45627f;border-radius:8px;background:#0d1929;color:#eef5ff;max-width:100%}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #293f58;padding:12px 8px;text-align:left;white-space:nowrap}th{color:#aac0d9;font-weight:600}tr.done{opacity:.85}tr.warn{background:#342936}button:disabled{opacity:.4;cursor:default}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:#a9bbd0}.field input,.field select{width:100%}.chart{width:100%;height:auto}.hint{font-size:12px;color:#b4c6db}.pill{display:inline-block;font-size:11px;padding:4px 7px;border-radius:20px;background:#304a68}dialog{background:#142237;color:#fff;border:1px solid #486582;border-radius:12px;max-width:500px;width:95%;padding:22px}dialog::backdrop{background:#0009}.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}}@media(max-width:450px){.cards{grid-template-columns:1fr 1fr}.card strong{font-size:19px}}
 .brand{display:flex;align-items:center;gap:14px}.brandmark{width:52px;height:52px;flex:0 0 auto}.brandname{display:flex;flex-direction:column;gap:2px}.brandname h1{margin:0;font-size:28px;line-height:1}.brandname small{display:block}.analabel{font-size:12px;color:#6b6b6b;margin-top:8px}
 .catrow{display:flex;gap:6px;min-width:300px}.catrow select{min-width:137px;max-width:190px;font-size:12px}.chartfilter{justify-content:flex-start;gap:24px}.chartfilter>div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chartfilter input{font-size:12px}</style><style id="tema-claro-dourado">
@@ -9,8 +9,8 @@
  html{scroll-padding-top:12px}body{background:#faf9f6!important}
  header{padding:14px 14px 12px!important}header .brand{gap:9px!important}.brandmark{width:40px!important;height:40px!important}.brandname h1{font-size:21px!important}.brandname small{font-size:10px;line-height:1.3}
  .wrap{padding:12px 12px 94px!important;max-width:100%;overflow-x:hidden}
- .nav{position:fixed!important;left:0;right:0;bottom:0;z-index:50;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px!important;margin:0!important;background:#fff!important;border-top:1px solid #e7e1d8;padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 25px #4a382015}
- .nav button{padding:11px 2px!important;font-size:11px!important;line-height:1.2;white-space:normal;min-height:48px;border:0!important;border-radius:9px!important}
+ .nav{position:fixed!important;left:0;right:0;bottom:0;z-index:50;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px!important;margin:0!important;background:#fff!important;border-top:1px solid #e7e1d8;padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 25px #4a382015}
+ .nav button{padding:11px 2px!important;font-size:10px!important;line-height:1.2;white-space:normal;min-height:48px;border:0!important;border-radius:9px!important}
  .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
  .card,.panel{padding:13px!important;margin-bottom:11px!important;border-radius:12px!important;min-width:0}
  .card strong{font-size:18px!important;overflow-wrap:anywhere}.card label{font-size:11px}
@@ -44,7 +44,46 @@
 @media(min-width:701px) and (max-width:980px){.wrap{padding:16px}.cards{grid-template-columns:repeat(2,1fr)}.formgrid{grid-template-columns:repeat(2,1fr)}}
 </style><style>
 #cloudGate{position:fixed;inset:0;background:#faf9f6;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}#cloudGate[hidden]{display:none}#cloudGate .gateCard{width:min(440px,100%);background:white;border:1px solid #e7e1d8;border-radius:18px;padding:26px;box-shadow:0 16px 65px #362b211c}#cloudGate input{display:block;width:100%;margin:8px 0 14px;padding:13px}#cloudGate button{margin:4px 6px 4px 0;padding:12px 17px;border:0;border-radius:10px;background:#b78b4b;color:white;cursor:pointer}#cloudGate button.outline{background:white;border:1px solid #b78b4b;color:#755b35}#cloudGate p{font-size:13px;color:#60584c;line-height:1.5}#cloudStatus{font-size:12px;color:#755b35;margin-left:10px}
-</style></head><body><div id="cloudGate"><div class="gateCard"><h2>◈ Meu Financeiro</h2><p>Entre para acessar seus dados sincronizados com segurança no computador e no iPhone.</p><label>E-mail</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="seu@email.com"><label>Senha</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Senha da sua conta"><div><button type="button" onclick="cloudLogin()">Entrar</button><button class="outline" type="button" onclick="cloudSignup()">Criar conta</button></div><p id="cloudMsg">Carregando conexão segura…</p></div></div><header><div style="max-width:1200px;margin:auto" class="brand"><svg class="brandmark" viewBox="0 0 64 64" aria-label="Logo Meu Financeiro" role="img"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#c9a05b"/><stop offset="1" stop-color="#e2c58d"/></linearGradient></defs><rect x="6" y="8" width="52" height="48" rx="14" fill="url(#g)"/><rect x="16" y="18" width="32" height="28" rx="8" fill="#fffaf1" opacity="0.96"/><path d="M22 39V25h4l6 8 6-8h4v14h-4v-8l-6 7-6-7v8z" fill="#9b7438"/></svg><div class="brandname"><h1>Meu Financeiro</h1><small>Pocket · saldos-base de 16/10/2026</small></div></div></header><div class="wrap"><div class="nav"><button onclick="go('inicio')" data-tab="inicio">Resumo</button><button onclick="go('fluxo')" data-tab="fluxo">Fluxo futuro</button><button onclick="go('analise')" data-tab="analise">Categorias</button><button onclick="go('cadastro')" data-tab="cadastro">Previsões e saldos</button></div><button class="btn" style="margin-bottom:10px" onclick="cloudLogout()">Sair da conta</button><small id="cloudStatus">Seus dados são sincronizados pelo Supabase</small><main id="content"></main></div><dialog id="editDlg"><h2 id="dialogTitle">Atualizar</h2><form id="editForm" onsubmit="confirmEdit(event)"><input type="hidden" id="eid"><div class="formgrid" style="grid-template-columns:1fr 1fr"><div class="field"><label>Data efetiva</label><input id="edate" type="date" required></div><div class="field"><label>Valor efetivo (R$)</label><input id="eamount" type="number" min="0" step="0.01" required></div><div class="field"><label>Conta</label><select id="eaccount"></select></div><div class="field"><label>Situação</label><select id="estatus"><option value="realizado">Realizado</option><option value="previsto">Manter previsto</option></select></div></div><p class="hint">Ao realizar, o valor previsto original fica preservado para comparação.</p><div class="flex" style="margin-top:16px"><button class="btn main" type="submit">Salvar</button><button class="btn" type="button" onclick="document.getElementById('editDlg').close()">Cancelar</button></div></form></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="config.js"></script><script>
+</style><style>.nav{flex-wrap:wrap}.nav button{white-space:nowrap}.tablewrap input,.tablewrap select{padding:8px;border:1px solid #d9cdbb;border-radius:7px;max-width:240px}@media(max-width:700px){.nav{overflow-x:auto;flex-wrap:nowrap}.tablewrap{overflow-x:auto}.tablewrap table{min-width:930px}}</style>
+<style id="house-v3-css">
+.house-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.house-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 16px}
+.house-metric{background:#fff;border:1px solid #e7e1d8;border-radius:12px;padding:13px}
+.house-metric b{font-size:22px;color:#6d5430;display:block}
+.house-metric small{font-size:11px;color:#756e64}
+.house-filter{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:11px;margin:14px 0}
+.house-item{background:#fff;border:1px solid #e7e1d8;border-radius:12px;padding:14px;display:grid;gap:8px;margin-bottom:10px}
+.house-item h3{font-size:15px;margin:0;color:#4f422d}
+.house-muted{font-size:12px;color:#756e64;line-height:1.5}
+.house-tag{display:inline-block;border-radius:18px;padding:4px 9px;font-size:11px;font-weight:600;background:#f1e7d5;color:#72572c}
+.house-tag.house-progress{background:#e6f0ff;color:#26518e}
+.house-tag.house-done{background:#e4f3ea;color:#186a43}
+.house-tag.house-cancel{background:#eee;color:#666}
+.house-overdue{border-left:4px solid #d46d4f}
+.house-item-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.house-item-actions select{width:auto;min-height:38px;font-size:13px}
+.house-kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
+.house-lane{background:#f8f5ef;border-radius:12px;padding:11px;min-width:0;border:1px solid #e9e0d1}
+.house-lane>h3{font-size:14px;margin:4px 0 12px;color:#755b35}
+.house-lane .house-item{padding:11px}
+.house-lane .house-item-actions{display:grid}
+.house-lane .house-item-actions select{width:100%}
+.house-modal{max-width:650px;width:calc(100vw - 24px)}
+.house-modal textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #d5cbbc;border-radius:8px;padding:10px;font:inherit}
+.house-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.house-error{background:#fff3e8;border:1px solid #e7c9a8;padding:12px;border-radius:10px;color:#714928;margin:12px 0}
+@media(max-width:850px){.house-kanban{grid-template-columns:repeat(2,minmax(0,1fr))}.house-filter{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.nav{overflow-x:auto!important;display:flex!important;gap:4px!important;justify-content:flex-start;padding:6px 5px calc(6px + env(safe-area-inset-bottom,0px))!important}.nav button{flex:0 0 17%;min-width:58px;min-height:52px!important}.house-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.house-kanban{grid-template-columns:1fr}.house-filter{grid-template-columns:1fr 1fr}.house-item-actions select{width:100%}.house-item-actions .btn{flex:1}}
+</style>
+
+<style id="fix-edit-flow-v35">
+/* O comando fica junto à descrição, visível mesmo sem rolagem horizontal. */
+.pocket-flow-table .flow-inline-action{margin-top:8px;white-space:normal}
+.pocket-flow-table .flow-edit-btn{font-size:12px;font-weight:650;padding:7px 10px;min-height:32px;background:#f6eddf;border:1px solid #c6a676;color:#6b4b21;border-radius:8px;white-space:nowrap;cursor:pointer}
+.pocket-flow-table .flow-edit-btn:hover{background:#e9d7b8}
+@media(max-width:700px){.pocket-flow-table .flow-inline-action{margin-top:10px}.pocket-flow-table .flow-edit-btn{width:100%;min-height:43px;font-size:13px}}
+</style>
+</head><body><div id="cloudGate"><div class="gateCard"><h2>◈ Meu Financeiro</h2><p>Entre para acessar seus dados sincronizados com segurança no computador e no iPhone.</p><label>E-mail</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="seu@email.com"><label>Senha</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Senha da sua conta"><div><button type="button" onclick="cloudLogin()">Entrar</button><button class="outline" type="button" onclick="cloudSignup()">Criar conta</button></div><p id="cloudMsg">Carregando conexão segura…</p></div></div><header><div style="max-width:1200px;margin:auto" class="brand"><svg class="brandmark" viewBox="0 0 64 64" aria-label="Logo Meu Financeiro" role="img"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#c9a05b"/><stop offset="1" stop-color="#e2c58d"/></linearGradient></defs><rect x="6" y="8" width="52" height="48" rx="14" fill="url(#g)"/><rect x="16" y="18" width="32" height="28" rx="8" fill="#fffaf1" opacity="0.96"/><path d="M22 39V25h4l6 8 6-8h4v14h-4v-8l-6 7-6-7v8z" fill="#9b7438"/></svg><div class="brandname"><h1>Meu Financeiro</h1><small>Pocket · saldos-base de 16/10/2026</small></div></div></header><div class="wrap"><div class="nav"><button onclick="go('inicio')" data-tab="inicio">Resumo</button><button onclick="go('fluxo')" data-tab="fluxo">Fluxo futuro</button><button onclick="go('analise')" data-tab="analise">Categorias</button><button onclick="go('cadastro')" data-tab="cadastro">Previsões e saldos</button><button onclick="go('faturas')" data-tab="faturas">Faturas de cartão</button><button onclick="go('casa')" data-tab="casa">🏠 Gestão da Casa</button></div><button class="btn" style="margin-bottom:10px" onclick="cloudLogout()">Sair da conta</button><small id="cloudStatus">Seus dados são sincronizados pelo Supabase</small><main id="content"></main></div><dialog id="editDlg"><h2 id="dialogTitle">Atualizar</h2><form id="editForm" onsubmit="confirmEdit(event)"><input type="hidden" id="eid"><div class="formgrid" style="grid-template-columns:1fr 1fr"><div class="field"><label>Data efetiva</label><input id="edate" type="date" required></div><div class="field"><label>Valor efetivo (R$)</label><input id="eamount" type="number" min="0" step="0.01" required></div><div class="field"><label>Conta</label><select id="eaccount"></select></div><div class="field"><label>Situação</label><select id="estatus"><option value="realizado">Realizado</option><option value="previsto">Manter previsto</option></select></div></div><p class="hint">Ao realizar, o valor previsto original fica preservado para comparação.</p><div class="flex" style="margin-top:16px"><button class="btn main" type="submit">Salvar</button><button class="btn" type="button" onclick="document.getElementById('editDlg').close()">Cancelar</button></div></form></dialog><dialog id="transferDlg"><h2>Realizar / editar transferência</h2><p class="hint">A saída e a entrada são atualizadas juntas para manter a transferência consistente entre as contas.</p><form id="transferEditForm" onsubmit="confirmTransferEdit(event)"><input type="hidden" id="transferEditId"><div class="formgrid" style="grid-template-columns:1fr 1fr"><div class="field"><label>Data efetiva</label><input id="transferEditDate" type="date" required></div><div class="field"><label>Valor (R$)</label><input id="transferEditAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>De (conta de saída)</label><select id="transferEditFrom" required></select></div><div class="field"><label>Para (conta de entrada)</label><select id="transferEditTo" required></select></div><div class="field"><label>Situação das duas pontas</label><select id="transferEditStatus"><option value="realizado">Realizado</option><option value="previsto">Manter previsto</option></select></div></div><p class="hint">Ao salvar, as duas movimentações recebem os mesmos dados e a mesma situação. Nenhum lançamento adicional é criado.</p><div class="flex" style="margin-top:16px"><button class="btn main" type="submit">Salvar transferência</button><button class="btn" type="button" onclick="document.getElementById('transferDlg').close()">Cancelar</button></div></form></dialog><dialog id="houseDlg" class="house-modal"><h2 id="houseDlgTitle">Nova ordem de serviço</h2><form id="houseForm" onsubmit="houseSubmit(event)"><input type="hidden" id="houseEditId"><div class="formgrid"><div class="field" style="grid-column:1/-1"><label for="houseTitle">Descrição da manutenção *</label><input id="houseTitle" required maxlength="180" placeholder="Ex.: Substituir lâmpadas da sala"></div><div class="field"><label for="houseRoom">Cômodo *</label><select id="houseRoom" required></select></div><div class="field"><label for="housePriority">Prioridade</label><select id="housePriority"><option>Baixa</option><option selected>Média</option><option>Alta</option><option>Urgente</option></select></div><div class="field"><label for="houseStatus">Status</label><select id="houseStatus"><option value="nao_iniciado">Não Iniciado</option><option value="stand_by">Stand by</option><option value="em_andamento">Em andamento</option><option value="concluido">Concluído</option><option value="cancelado">Cancelado</option></select></div><div class="field"><label for="houseDue">Prazo</label><input id="houseDue" type="date"></div><div class="field"><label for="houseAssignee">Responsável</label><select id="houseAssignee"><option>Eu</option><option>Manu</option><option>Terceiro</option><option>Não definido</option></select></div><div class="field" style="grid-column:1/-1"><label for="houseNotes">Observações</label><textarea id="houseNotes" maxlength="3000" placeholder="Materiais necessários e outros detalhes"></textarea></div></div><div class="flex" style="margin-top:16px"><button class="btn main" type="submit" id="houseSaveButton">Salvar OS</button><button class="btn" type="button" onclick="document.getElementById('houseDlg').close()">Cancelar</button></div></form></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="config.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
 'use strict';
 const KEY='meufinanceiro_simples_20261016_v1';const START='2026-10-16';
 const CATEGORY_TREE={"saida":{"Moradia":["Aluguel","Internet","Água","Faxineira","Serviços","Decoração","Condomínio","Supermercado","Outros"],"Banco":["Taxas","Anuidade","Consórcio","Cartão de Crédito","Outros"],"Assinaturas":["Streaming","Serviços Digitais","Outros"],"Pets":["Creche","Ração","Acessórios","Veterinário","Outros"],"Saúde":["Médico","Farmácia","Academia","Suplementos","Outros"],"Filho":["Fraldas","Escola","Roupas","Brinquedos","Outros"],"Compras Pessoais":["Roupas","Acessórios","Serviços","Estética","Outros"],"Lazer":["Restaurante","Rolê","Bar","Outros"],"Viagem":["Passagem","Acomodação","Outros"],"Transporte":["Aplicativo","Pedágio","Combustível","Outros"],"Outras Despesas":["Outros"]},"entrada":{"Salário":["Adiantamento","Pagamento"],"Renda Extra":["Variavel","Fixo"],"Outras Receitas":["Outros"]}};
@@ -78,17 +117,17 @@ const accountName=id=>state.accounts.find(a=>a.id===id)?.name||id;
 function save(){cloudSave();}
 function addMonths(){return Array.from({length:state.months},(_,i)=>plusM('2026-10',i))}
 const DEFAULT_CLASS={sal5:['Salário','Pagamento'],sal20:['Salário','Adiantamento'],aluguel:['Moradia','Aluguel'],elektro:['Moradia','Serviços'],vivo:['Moradia','Internet'],condominio:['Moradia','Condomínio'],creche:['Pets','Creche'],consorcio:['Banco','Consórcio'],agua:['Moradia','Água'],latam:['Banco','Cartão de Crédito'],pda:['Banco','Cartão de Crédito'],carbon:['Banco','Cartão de Crédito']};
-function classOf(x){let c=state.classifications[x.id];if(c)return c;let basic=DEFAULT_CLASS[x.id.split('|').pop()]||[];return {category:basic[0]||'',subcategory:basic[1]||''}}
+function classOf(x){if(x.billDetail)return {category:x.category,subcategory:x.subcategory};let c=state.classifications[x.id];if(c)return c;let basic=DEFAULT_CLASS[x.id.split('|').pop()]||[];return {category:basic[0]||'',subcategory:basic[1]||''}}
 function categoryOpts(kind,chosen){let groups=Object.keys(CATEGORY_TREE[kind]||{});return '<option value="">Selecione</option>'+groups.map(c=>`<option value="${esc(c)}" ${c===chosen?'selected':''}>${esc(c)}</option>`).join('')}
 function subOpts(kind,cat,chosen){let arr=CATEGORY_TREE[kind]?.[cat]||[];return '<option value="">Selecione</option>'+arr.map(c=>`<option value="${esc(c)}" ${c===chosen?'selected':''}>${esc(c)}</option>`).join('')}
 function changeCat(id,kind,v){let c=state.classifications[id]||{};let subs=CATEGORY_TREE[kind]?.[v]||[];state.classifications[id]={category:v,subcategory:subs[0]||''};save();render()}
 function changeSub(id,v){state.classifications[id]={...state.classifications[id],...(!state.classifications[id]?{category:classOf({id}).category}:{}),subcategory:v};save();render()}
 function classFields(x){let c=classOf(x);return `<div class="catrow"><select aria-label="Categoria de ${esc(x.name)}" onchange="changeCat('${esc(x.id)}','${x.kind}',this.value)">${categoryOpts(x.kind,c.category)}</select><select aria-label="Subcategoria de ${esc(x.name)}" onchange="changeSub('${esc(x.id)}',this.value)">${subOpts(x.kind,c.category,c.subcategory)}</select></div>`}
-function projected(){let a=[];for(let m of addMonths()){for(let x of SPEC){if(x.once&&x.once!==m)continue;let d=iso(m,x.day);if(d<=START)continue;a.push({...x,id:m+'|'+x.id,date:d,planned:x.amount})}}
- for(let x of state.events){if(x.date>START)a.push({...x,planned:x.amount,origin:'manual'})}
+function projected(){let a=[];for(let m of addMonths()){for(let x of SPEC){if(x.once&&x.once!==m)continue;let d=iso(m,x.day);if(d<START)continue;a.push({...x,id:m+'|'+x.id,date:d,planned:x.amount})}}
+ for(let x of state.events){if(x.date>=START)a.push({...x,planned:x.amount,origin:'manual'})}
  return a.map(x=>{let o=state.overrides[x.id]||{};return {...x,date:o.date||x.date,amount:o.amount??x.amount,account:o.account??x.account,status:o.status||'previsto',initialDate:x.date}}).sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name))}
 function summary(){let balances=Object.fromEntries(state.accounts.map(a=>[a.id,+a.balance]));let rows=projected().map(x=>{let s=x.kind==='entrada'?x.amount:-x.amount;balances[x.account]=(balances[x.account]||0)+s;return {...x,signed:s,familyBalance:caixaAccounts().reduce((a,b)=>a+(balances[b.id]||0),0),balanceAccount:balances[x.account]}});return {rows,balances}}
-function months(){return addMonths().map(m=>{let rows=summary().rows.filter(x=>x.date.startsWith(m));let inc=rows.filter(x=>x.signed>0).reduce((a,x)=>a+x.signed,0);let out=-rows.filter(x=>x.signed<0).reduce((a,x)=>a+x.signed,0);let earlier=summary().rows.filter(x=>x.date<=m+'-31');let opening=caixaAccounts().reduce((a,x)=>a+Number(x.balance),0);let final=opening+earlier.reduce((a,x)=>a+x.signed,0);return {m,inc,out,final,rows}})}
+function months(){return addMonths().map(m=>{let rows=summary().rows.filter(x=>x.date.startsWith(m));let flow=rows.filter(x=>!x.transferId);let inc=flow.filter(x=>x.signed>0).reduce((a,x)=>a+x.signed,0);let out=-flow.filter(x=>x.signed<0).reduce((a,x)=>a+x.signed,0);let cashIds=new Set(caixaAccounts().map(a=>a.id));let invest=-rows.filter(x=>x.transferId&&cashIds.has(x.account)).reduce((a,x)=>a+x.signed,0);let transfers=new Set(rows.filter(x=>x.transferId).map(x=>x.transferId)).size;let earlier=summary().rows.filter(x=>x.date<=m+'-31');let opening=caixaAccounts().reduce((a,x)=>a+Number(x.balance),0);let final=opening+earlier.reduce((a,x)=>a+x.signed,0);return {m,inc,out,final,rows,invest,transfers}})}
 function k(label,val,cl=''){return `<div class="card"><label>${label}</label><strong class="${cl}">${fmt(val)}</strong></div>`}
 function chart(ms){let W=820,H=270,L=90,R=30,T=36,B=40;let values=[0,...ms.map(x=>x.final)],min=Math.min(...values),max=Math.max(...values);let span=max-min||1;let X=i=>L+i*(W-L-R)/(ms.length-1||1),Y=v=>T+(max-v)/(span)*(H-T-B);let ticks=Array.from({length:5},(_,i)=>max-i*span/4);let grid=ticks.map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e5dbca"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" fill="#6e6252" font-size="12">${Math.round(v).toLocaleString('pt-BR')}</text>`).join('');return `<svg class="chart" role="img" aria-label="Saldo projetado ao final de cada mês" viewBox="0 0 ${W} ${H}">${grid}<polyline fill="none" stroke="#bd9659" stroke-width="4" points="${ms.map((x,i)=>X(i)+','+Y(x.final)).join(' ')}"/>${ms.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.final)}" r="5" fill="#bd9659"/><text x="${X(i)}" y="${H-12}" fill="#756c5c" text-anchor="middle" font-size="13">${x.m.slice(5)}/${x.m.slice(2,4)}</text>`).join('')}</svg>`}
 function inicio(){let ms=months(),first=ms.find(x=>x.m==='2026-11')||ms[0],total=caixaAccounts().reduce((a,x)=>a+Number(x.balance),0);return `<div class="notice">Ponto de partida: <b>16/10/2026</b>. Faturas abertas consideradas para <b>novembro/2026</b>. Não há previsão automática de renda extra nem de transferência da Manu; cadastre-as quando souber data e valor. Sem histórico anterior.</div><div class="cards">${k('Saldo familiar inicial',total)}${k('Entradas novembro',first.inc,'green')}${k('Saídas novembro',first.out,'red')}${k('Saldo fim novembro',first.final,first.final<0?'red':'green')}</div><div class="panel"><div class="headrow"><h2>Seu saldo nos próximos meses</h2><span class="pill">Projeção, não saldo garantido</span></div>${chartFilters()}${timelineChart(filterMonth)}<p class="hint">Faturas informadas apenas para novembro; compras futuras de dezembro em diante ainda não estão previstas. Saldos negativos mostram necessidade de recursos sob estas hipóteses.</p></div><div class="panel"><h2>Saldos informados hoje</h2><div class="cards">${caixaAccounts().map(a=>k(a.name,a.balance)).join('')}</div></div><div class="panel"><h2>Investimentos — fora do caixa familiar</h2><div class="cards">${state.accounts.filter(a=>a.kind==='investment').map(a=>k(a.name,a.balance)).join('')}</div><p class="hint">O Cofrinho não entra nas disponibilidades usadas para pagar as contas ou no saldo projetado. Transferências para o Cofrinho reduzem o caixa e aumentam o investimento. Você pode atualizar o saldo em Cadastro.</p></div><div class="notice">⚠ Consórcio: você informou vencimento dia 10, mas antes mencionou transferência ao Santander no dia 15. O débito está previsto no Santander no dia 10; <b>a transferência para abastecê-lo não foi presumida</b>. O saldo dessa conta ficaria negativo sem aporte.</div>`}
@@ -123,8 +162,8 @@ function timelineChart(m){let data=filterChart(m),points=data.points;
  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Saldo projetado entre ${data.start} e ${data.end}">${grid}<polyline points="${points.map((p,i)=>X(i)+','+Y(p.value)).join(' ')}" stroke="#bc9353" stroke-width="3" fill="none"/>${points.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.value)}" r="${points.length>50?1.5:3.5}" fill="#b68a47"><title>${dateBR(p.date)}: ${fmt(p.value)}</title></circle>`).join('')}${labels}</svg><p class="hint">${dateBR(data.start)} a ${dateBR(data.end)} · saldos finais ${chartMode==='semanal'?'semanais':chartMode==='mensal'?'mensais':'diários'}. Passe o cursor sobre os pontos para ver o valor.</p>`;
 }
 
-function fluxo(){let ms=months(),chosen=ms.find(x=>x.m===filterMonth)||ms[1]||ms[0],rows=summary().rows.filter(x=>x.date.startsWith(chosen.m));return `<div class="toolbar"><div><label>Mês:</label><select onchange="filterMonth=this.value;render()">${ms.map(m=>`<option value="${m.m}" ${m.m===chosen.m?'selected':''}>${m.m.slice(5)}/${m.m.slice(0,4)}</option>`).join('')}</select></div><button class="btn" onclick="exportJSON()">Salvar backup</button></div><div class="cards">${k('Entradas previstas',chosen.inc,'green')}${k('Saídas previstas',chosen.out,'red')}${k('Saldo ao final',chosen.final,chosen.final<0?'red':'green')}<div class="card"><label>Lançamentos do mês</label><strong>${rows.length}</strong><small>Quantidade de entradas e saídas</small></div></div><div class="panel"><h2>Evolução do caixa ao longo do mês</h2>${chartFilters()}${timelineChart(chosen.m)}<p class="hint">Cada ponto representa o saldo familiar depois das movimentações daquele dia. Investimentos não entram no gráfico.</p></div><div class="panel"><div class="headrow"><h2>Lançamentos previstos e realizados</h2><span class="pill">Clique em “Realizar / editar”</span></div><div class="tablewrap pocket-flow-table"><table><thead><tr><th>Data</th><th>Descrição</th><th>Conta</th><th>Entrada</th><th>Saída</th><th>Situação</th><th>Saldo familiar após</th><th>Categoria e subcategoria</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr class="${x.status==='realizado'?'done':''} ${x.familyBalance<0?'warn':''}"><td>${dateBR(x.date)}</td><td>${esc(x.name)}${x.origin==='fatura'?'<br><small>Prévia de fatura</small>':x.transferId?'<br><small>Transferência interna</small>':''}</td><td>${esc(accountName(x.account))}</td><td class="green">${x.signed>0?fmt(x.signed):'—'}</td><td class="red">${x.signed<0?fmt(-x.signed):'—'}</td><td>${x.status==='realizado'?'<span class="pill">Realizado</span>':'Previsto'}</td><td class="${x.familyBalance<0?'red':''}">${fmt(x.familyBalance)}</td><td>${classFields(x)}</td><td><button class="btn" onclick="edit('${x.id}')">Realizar / editar</button></td></tr>`).join('')}</tbody></table></div></div>`}
-function cadastro(){return `<div class="panel"><h2>Saldos de abertura (caixa e investimento)</h2><p class="muted">São os saldos de 16/10/2026, não saldos atualizados automaticamente. Alterá-los redefine o ponto de partida desta projeção.</p><div class="formgrid">${state.accounts.map(a=>`<div class="field"><label>${esc(a.name)}</label><input type="number" step="0.01" id="bal_${a.id}" value="${a.balance}"></div>`).join('')}</div><p><button class="btn main" onclick="saveBalances()">Salvar saldos iniciais</button></p></div><div class="panel"><h2>Adicionar uma entrada ou saída prevista</h2><p class="muted">Use para renda extra, transferência da Manu, contas eventuais e faturas futuras. Para transferências entre suas contas, utilize o formulário específico abaixo.</p><div class="formgrid"><div class="field"><label>Descrição</label><input id="name" placeholder="Ex.: Renda extra"></div><div class="field"><label>Data</label><input id="date" type="date" value="2026-11-15"></div><div class="field"><label>Valor positivo</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Ex.: 1500"></div><div class="field"><label>Movimentação</label><select id="kind" onchange="updateNewCategory()"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div><div class="field"><label>Conta</label><select id="account">${caixaAccounts().map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Categoria</label><select id="newCat" onchange="updateNewSubcategory()"></select></div><div class="field"><label>Subcategoria</label><select id="newSub"></select></div></div><div class="flex" style="margin-top:15px"><label style="display:flex;align-items:center;gap:7px"><input id="repeatFlag" type="checkbox" onchange="toggleRepeat()"> Repetir mensalmente</label><div class="field" id="repeatConfig" style="display:none"><label>Quantidade total de meses (incluindo o primeiro)</label><input id="repeatCount" type="number" min="1" max="60" value="3" oninput="updateRepeatPreview()"></div></div><p class="hint" id="repeatPreview">Será criado 1 lançamento.</p><p><button class="btn main" onclick="addEvent()">Adicionar previsão</button></p></div><div class="panel"><h2>Transferir entre contas</h2><p class="muted">Registra saída e entrada juntas, sem alterar a receita ou despesa familiar. O Cofrinho pode receber e enviar transferências, mas fica fora do caixa disponível.</p><div class="formgrid"><div class="field"><label>Descrição</label><input id="tname" value="Transferência entre contas"></div><div class="field"><label>Data</label><input id="tdate" type="date" value="2026-11-15"></div><div class="field"><label>Valor (R$)</label><input id="tamount" type="number" min="0.01" step="0.01"></div><div class="field"><label>De</label><select id="tfrom">${state.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Para</label><select id="tto">${state.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div></div><p><button class="btn main" onclick="addTransfer()">Registrar transferência</button></p></div><div class="panel"><h2>Guardar o trabalho</h2><p class="muted">Os dados ficam salvos apenas neste navegador. Faça backup após cada alteração importante.</p><div class="flex"><button class="btn" onclick="exportJSON()">Baixar backup JSON</button><label class="btn">Restaurar backup <input style="display:none" type="file" accept="application/json" onchange="importJSON(event)"></label></div></div><div class="panel"><h2>Regras cadastradas</h2><div class="tablewrap"><table><thead><tr><th>Descrição</th><th>Valor</th><th>Dia</th><th>Conta presumida</th></tr></thead><tbody>${SPEC.map(x=>`<tr><td>${esc(x.name)}</td><td>${fmt(x.amount)}</td><td>${x.day}</td><td>${esc(accountName(x.account))}</td></tr>`).join('')}</tbody></table></div><p class="hint">Os custos e datas recorrentes estão pré-carregados. Uma próxima versão poderá editá-los diretamente, sem mudar o código.</p></div>`}
+function fluxo(){let ms=months(),chosen=ms.find(x=>x.m===filterMonth)||ms[1]||ms[0],rows=summary().rows.filter(x=>x.date.startsWith(chosen.m));return `<div class="toolbar"><div><label>Mês:</label><select onchange="filterMonth=this.value;render()">${ms.map(m=>`<option value="${m.m}" ${m.m===chosen.m?'selected':''}>${m.m.slice(5)}/${m.m.slice(0,4)}</option>`).join('')}</select></div><button class="btn" onclick="exportJSON()">Salvar backup</button></div><div class="cards">${k('Entradas previstas',chosen.inc,'green')}${k('Saídas previstas',chosen.out,'red')}${k('Saldo ao final',chosen.final,chosen.final<0?'red':'green')}<div class="card"><label>Lançamentos do mês</label><strong>${rows.length}</strong><small>Quantidade de entradas e saídas</small></div></div>${chosen.transfers?`<p class="hint">Transferências entre contas não entram em Entradas e Saídas previstas (${chosen.transfers} no mês)${Math.abs(chosen.invest)>.005?` · ${chosen.invest>0?'Aplicado em investimentos':'Resgatado de investimentos'}: <b>${fmt(Math.abs(chosen.invest))}</b>, que afeta o saldo ao final`:''}.</p>`:''}<div class="panel"><h2>Evolução do caixa ao longo do mês</h2>${chartFilters()}${timelineChart(chosen.m)}<p class="hint">Cada ponto representa o saldo familiar depois das movimentações daquele dia. Investimentos não entram no gráfico.</p></div><div class="panel"><div class="headrow"><h2>Lançamentos previstos e realizados</h2><span class="pill">Clique em “Realizar / editar”</span></div><div class="tablewrap pocket-flow-table"><table><thead><tr><th>Data</th><th>Descrição</th><th>Conta</th><th>Entrada</th><th>Saída</th><th>Situação</th><th>Saldo familiar após</th><th>Categoria e subcategoria</th></tr></thead><tbody>${rows.map(x=>`<tr class="${x.status==='realizado'?'done':''} ${x.familyBalance<0?'warn':''}"><td>${dateBR(x.date)}</td><td>${esc(x.name)}${x.origin==='fatura'?'<br><small>Prévia de fatura</small>':x.transferId?'<br><small>Transferência interna</small>':''}<div class="flow-inline-action"><button type="button" class="btn flow-edit-btn" onclick="edit('${x.id}')">✎ Realizar / editar</button></div></td><td>${esc(accountName(x.account))}</td><td class="green">${x.signed>0?fmt(x.signed):'—'}</td><td class="red">${x.signed<0?fmt(-x.signed):'—'}</td><td>${x.status==='realizado'?'<span class="pill">Realizado</span>':'Previsto'}</td><td class="${x.familyBalance<0?'red':''}">${fmt(x.familyBalance)}</td><td>${classFields(x)}</td></tr>`).join('')}</tbody></table></div></div>`}
+function cadastro(){return `<div class="panel"><h2>Saldos de abertura (caixa e investimento)</h2><p class="muted">São os saldos de 16/10/2026, não saldos atualizados automaticamente. Alterá-los redefine o ponto de partida desta projeção.</p><div class="formgrid">${state.accounts.map(a=>`<div class="field"><label>${esc(a.name)}</label><input type="number" step="0.01" id="bal_${a.id}" value="${a.balance}"></div>`).join('')}</div><p><button class="btn main" onclick="saveBalances()">Salvar saldos iniciais</button></p></div><div class="panel"><h2>Adicionar uma entrada ou saída prevista</h2><p class="muted">Use para renda extra, transferência da Manu, contas eventuais e faturas futuras. Para transferências entre suas contas, utilize o formulário específico abaixo.</p><div class="formgrid"><div class="field"><label>Descrição</label><input id="name" placeholder="Ex.: Renda extra"></div><div class="field"><label>Data</label><input id="date" type="date" value="2026-11-15"></div><div class="field"><label>Valor positivo</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="Ex.: 1500"></div><div class="field"><label>Movimentação</label><select id="kind" onchange="updateNewCategory()"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div><div class="field"><label>Conta</label><select id="account">${caixaAccounts().map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Categoria</label><select id="newCat" onchange="updateNewSubcategory()"></select></div><div class="field"><label>Subcategoria</label><select id="newSub"></select></div></div><div class="flex" style="margin-top:15px"><label style="display:flex;align-items:center;gap:7px"><input id="repeatFlag" type="checkbox" onchange="toggleRepeat()"> Repetir mensalmente</label><div class="field" id="repeatConfig" style="display:none"><label>Quantidade total de meses (incluindo o primeiro)</label><input id="repeatCount" type="number" min="1" max="60" value="3" oninput="updateRepeatPreview()"></div></div><p class="hint" id="repeatPreview">Será criado 1 lançamento.</p><p><button class="btn main" onclick="addEvent()">Adicionar previsão</button></p></div><div class="panel"><h2>Transferir entre contas</h2><p class="muted">Registra saída e entrada juntas, sem alterar a receita ou despesa familiar. O Cofrinho pode receber e enviar transferências, mas fica fora do caixa disponível.</p><div class="formgrid"><div class="field"><label>Descrição</label><input id="tname" value="Transferência entre contas"></div><div class="field"><label>Data</label><input id="tdate" type="date" value="2026-11-15"></div><div class="field"><label>Valor (R$)</label><input id="tamount" type="number" min="0.01" step="0.01"></div><div class="field"><label>De</label><select id="tfrom">${state.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div><div class="field"><label>Para</label><select id="tto">${state.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select></div></div><p><button class="btn main" onclick="addTransfer()">Registrar transferência</button></p></div><div class="panel"><h2>Guardar o trabalho</h2><p class="muted">Os dados são sincronizados pelo Supabase. Guarde uma cópia JSON antes de alterações importantes.</p><div class="flex"><button class="btn" onclick="exportJSON()">Baixar backup JSON</button><label class="btn">Restaurar backup <input style="display:none" type="file" accept="application/json" onchange="importJSON(event)"></label></div></div><div class="panel"><h2>Regras cadastradas</h2><div class="tablewrap"><table><thead><tr><th>Descrição</th><th>Valor</th><th>Dia</th><th>Conta presumida</th></tr></thead><tbody>${SPEC.map(x=>`<tr><td>${esc(x.name)}</td><td>${fmt(x.amount)}</td><td>${x.day}</td><td>${esc(accountName(x.account))}</td></tr>`).join('')}</tbody></table></div><p class="hint">Os custos e datas recorrentes estão pré-carregados. Uma próxima versão poderá editá-los diretamente, sem mudar o código.</p></div>`}
 
 let anaChart='barras',anaMonth='2026-11',anaKind='saida',anaStatus='todos',anaCategory='todas',anaMode='mensal',anaDay='2026-11-05',anaWeekStart='2026-11-01',anaStart='2026-11-01',anaEnd='2026-11-30';
 function addDaysISO(d,n){let x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
@@ -140,7 +179,14 @@ function analysisPeriod(){
  if(start>end){let t=start;start=end;end=t}
  return {start,end}
 }
-function analysisRows(){let p=analysisPeriod();return projected().filter(x=>!x.transferId&&x.kind===anaKind&&(anaStatus==='todos'||x.status===anaStatus)&&x.date>=p.start&&x.date<=p.end);}
+function analysisRows(){let p=analysisPeriod();let cash=projected().filter(x=>!x.transferId&&x.kind===anaKind&&(anaStatus==='todos'||x.status===anaStatus)&&x.date>=p.start&&x.date<=p.end);
+if(anaKind!=='saida')return cash;
+let detail=state.cardBills||[];let detailedIds=new Set(detail.filter(b=>b.status==='finalizado').map(b=>b.cashEventId).filter(Boolean));
+// Substituir exclusivamente a parcela da fatura já vinculada; jamais duplicá-la na análise.
+cash=cash.filter(x=>!detailedIds.has(x.id));
+let purchases=detail.filter(b=>b.status==='finalizado'&&b.month>=p.start.slice(0,7)&&b.month<=p.end.slice(0,7)).flatMap(b=>b.items.filter(x=>x.include!==false&&x.category).map(x=>({id:'billitem|'+b.id+'|'+x.id,name:x.name,date:b.month+'-'+String(Math.min(Number(b.day||6),28)).padStart(2,'0'),kind:'saida',amount:Number(x.amount),status:'realizado',billDetail:true,billId:b.id,category:x.category,subcategory:x.subcategory})));
+return [...cash,...purchases.filter(x=>x.date>=p.start&&x.date<=p.end)];}
+
 function analysisDateControls(){let p=analysisPeriod();return `<div class="anafilters"><div class="field"><label>Período</label><select onchange="anaSet('mode',this.value)"><option value="mensal" ${anaMode==='mensal'?'selected':''}>Mensal</option><option value="semanal" ${anaMode==='semanal'?'selected':''}>Semanal</option><option value="diario" ${anaMode==='diario'?'selected':''}>Diário</option><option value="personalizado" ${anaMode==='personalizado'?'selected':''}>Período específico</option></select></div>${anaMode==='mensal'?`<div class="field"><label>Mês</label><select onchange="anaSet('month',this.value)">${addMonths().map(m=>`<option value="${m}" ${anaMonth===m?'selected':''}>${m.slice(5)}/${m.slice(0,4)}</option>`).join('')}</select></div>`:''}${anaMode==='diario'?`<div class="field"><label>Dia</label><input type="date" value="${anaDay}" onchange="anaSet('day',this.value)"></div>`:''}${anaMode==='semanal'?`<div class="field"><label>Início da semana</label><input type="date" value="${anaWeekStart}" onchange="anaSet('week',this.value)"></div><div class="field"><label>Fim da semana</label><input type="text" value="${dateBR(addDaysISO(anaWeekStart,6))}" disabled></div>`:''}${anaMode==='personalizado'?`<div class="field"><label>De</label><input type="date" value="${anaStart}" onchange="anaSet('start',this.value)"></div><div class="field"><label>Até</label><input type="date" value="${anaEnd}" onchange="anaSet('end',this.value)"></div>`:''}<div class="field"><label>Movimentação</label><select onchange="anaSet('kind',this.value)"><option value="saida" ${anaKind==='saida'?'selected':''}>Despesas</option><option value="entrada" ${anaKind==='entrada'?'selected':''}>Receitas</option></select></div><div class="field"><label>Situação</label><select onchange="anaSet('status',this.value)"><option value="todos">Previsto + realizado</option><option value="previsto" ${anaStatus==='previsto'?'selected':''}>Somente previsto</option><option value="realizado" ${anaStatus==='realizado'?'selected':''}>Somente realizado</option></select></div><div class="field"><label>Categoria</label><select onchange="anaSet('category',this.value)"><option value="todas">Todas</option>${Object.keys(CATEGORY_TREE[anaKind]||{}).map(c=>`<option value="${esc(c)}" ${anaCategory===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div></div><div class="analabel">Período analisado: <b>${dateBR(p.start)}</b> até <b>${dateBR(p.end)}</b></div>`}
 function groupSum(rows,key){let m=new Map();for(let x of rows){let c=classOf(x),v=(key==='category'?c.category:c.subcategory)||'Sem classificação';m.set(v,(m.get(v)||0)+Number(x.amount));}return [...m.entries()].sort((a,b)=>b[1]-a[1]);}
 function analysisPie(entries){
@@ -153,13 +199,47 @@ function analysisPie(entries){
  return `<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 220 220" style="width:230px;max-width:100%" role="img" aria-label="Gráfico de pizza">${slice}<circle cx="110" cy="110" r="48" fill="white"/><text x="110" y="104" text-anchor="middle" fill="#6b6b6b" font-size="13">Total</text><text x="110" y="123" text-anchor="middle" fill="#806238" font-size="12" font-weight="bold">${fmt(sum)}</text></svg><div style="display:grid;gap:8px;flex:1;min-width:210px">${entries.map(([n,v],i)=>`<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px"><span><span style="display:inline-block;width:11px;height:11px;background:${colors[i%colors.length]};border-radius:3px;margin-right:7px"></span>${esc(n)}</span><strong>${fmt(v)} · ${(100*v/sum).toFixed(1).replace('.',',')}%</strong></div>`).join('')}</div></div>`
 }
 function analysisBars(entries,grand){if(!entries.length)return '<p class="hint">Não há lançamentos para esse filtro.</p>';return `<div class="anabars">${entries.map(([name,value])=>`<div class="anabar"><div class="anabarline"><span>${esc(name)}</span><strong>${fmt(value)}</strong></div><div class="anatrack"><div style="width:${Math.max(1,100*value/(grand||1))}%" class="anafill"></div></div></div>`).join('')}</div>`}
+// ===== Categorias: análise somente das faturas de cartão (mês x mês) =====
+let anaView='geral',fatA='',fatB='',fatCard='todos',fatCat='';
+const MES_ABR=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const mesLabel=m=>m?MES_ABR[Number(m.slice(5,7))-1]+'/'+m.slice(0,4):'—';
+function anaViewBar(){return `<div class="toolbar"><div class="field" style="min-width:280px;max-width:360px"><label>O que analisar</label><select onchange="anaView=this.value;render()"><option value="geral" ${anaView==='geral'?'selected':''}>Fluxo geral (receitas e despesas)</option><option value="faturas" ${anaView==='faturas'?'selected':''}>Somente faturas de cartão (comparar meses)</option></select></div></div>`}
+function fatBills(){return (state.cardBills||[]).filter(b=>b.status==='finalizado'&&(fatCard==='todos'||b.card===fatCard))}
+function fatItems(month){return fatBills().filter(b=>b.month===month).flatMap(b=>(b.items||[]).filter(x=>x.include!==false).map(x=>({...x,card:b.card,month:b.month,amount:Number(x.amount||0)})))}
+function fatGroup(items,key){let m=new Map();for(let x of items){let k=(key==='category'?x.category:x.subcategory)||'Sem classificação';m.set(k,(m.get(k)||0)+x.amount)}return m}
+function fatVar(a,b){if(Math.abs(a)<.005)return Math.abs(b)<.005?'—':'novo';return ((b-a)/Math.abs(a)*100).toFixed(1).replace('.',',')+'%'}
+function fatDiff(d){let cl=d>.005?'red':d<-.005?'green':'';return `<strong class="${cl}">${d>0?'+':''}${fmt(d)}</strong>`}
+function fatCompareTable(mA,mB,label,clickable){let keys=[...new Set([...mA.keys(),...mB.keys()])].map(k=>[k,mA.get(k)||0,mB.get(k)||0]).sort((x,y)=>Math.abs(y[2]-y[1])-Math.abs(x[2]-x[1]));let max=Math.max(1,...keys.map(x=>Math.max(x[1],x[2])));
+ if(!keys.length)return '<p class="hint">Sem compras classificadas para esse filtro.</p>';
+ return `<div class="tablewrap"><table><thead><tr><th>${label}</th><th>${mesLabel(fatA)}</th><th>${mesLabel(fatB)}</th><th>Diferença</th><th>Variação</th><th style="min-width:140px">Comparativo</th></tr></thead><tbody>${keys.map(([k,a,b])=>`<tr ${clickable?`data-c="${esc(k)}" onclick="fatCat=this.dataset.c;render()" style="cursor:pointer${fatCat===k?';font-weight:600':''}" title="Clique para ver as subcategorias e compras"`:''}><td>${esc(k)}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td>${fatDiff(b-a)}</td><td>${fatVar(a,b)}</td><td><div class="anatrack" style="height:6px;margin-bottom:3px"><div class="anafill" style="width:${Math.max(1,100*a/max)}%;opacity:.45"></div></div><div class="anatrack" style="height:6px"><div class="anafill" style="width:${Math.max(1,100*b/max)}%"></div></div></td></tr>`).join('')}</tbody></table></div><p class="hint">Barra clara: ${mesLabel(fatA)} · barra escura: ${mesLabel(fatB)}. Ordenado pela maior diferença.</p>`}
+function faturasAnalise(){
+ let all=(state.cardBills||[]),months=[...new Set(fatBills().map(b=>b.month))].sort();
+ let drafts=all.filter(b=>b.status!=='finalizado').length;
+ let cardSel=`<div class="field"><label>Cartão</label><select onchange="fatCard=this.value;render()"><option value="todos" ${fatCard==='todos'?'selected':''}>Todos os cartões (soma)</option>${Object.entries(BILL_CARDS).map(([id,c])=>`<option value="${id}" ${fatCard===id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>`;
+ if(!months.length)return `<div class="panel"><h2>Faturas de cartão — comparativo por categoria</h2><div class="anafilters">${cardSel}</div><p class="hint">Ainda não há faturas conciliadas${fatCard!=='todos'?' para esse cartão':''}. Importe e conclua a conciliação na aba “Faturas de cartão”.${drafts?` Há ${drafts} fatura(s) em rascunho, que não entram na análise.`:''}</p></div>`;
+ if(!months.includes(fatB))fatB=months.at(-1);
+ if(!months.includes(fatA)||fatA===fatB)fatA=months[months.indexOf(fatB)-1]||months[0];
+ let A=fatItems(fatA),B=fatItems(fatB),tA=A.reduce((s,x)=>s+x.amount,0),tB=B.reduce((s,x)=>s+x.amount,0);
+ let monthOpt=sel=>months.map(m=>`<option value="${m}" ${m===sel?'selected':''}>${mesLabel(m)}</option>`).join('');
+ let cards=Object.keys(BILL_CARDS).filter(c=>fatCard==='todos'||c===fatCard);
+ let perCard=cards.map(c=>{let a=fatItems(fatA).filter(x=>x.card===c).reduce((s,x)=>s+x.amount,0),b=fatItems(fatB).filter(x=>x.card===c).reduce((s,x)=>s+x.amount,0),has=m=>fatBills().some(x=>x.card===c&&x.month===m);return `<tr><td>${esc(BILL_CARDS[c].name)}</td><td>${has(fatA)?fmt(a):'<span class="muted">não conciliada</span>'}</td><td>${has(fatB)?fmt(b):'<span class="muted">não conciliada</span>'}</td><td>${fatDiff(b-a)}</td><td>${fatVar(a,b)}</td></tr>`}).join('');
+ let missing=cards.filter(c=>!fatBills().some(x=>x.card===c&&x.month===fatA)||!fatBills().some(x=>x.card===c&&x.month===fatB)).map(c=>BILL_CARDS[c].name);
+ let catKeys=new Set([...fatGroup(A,'category').keys(),...fatGroup(B,'category').keys()]);if(fatCat&&!catKeys.has(fatCat))fatCat='';
+ let detail='';
+ if(fatCat){let fa=A.filter(x=>(x.category||'Sem classificação')===fatCat),fb=B.filter(x=>(x.category||'Sem classificação')===fatCat);
+  let list=[...fb,...fa].sort((x,y)=>(y.month).localeCompare(x.month)||y.amount-x.amount);
+  detail=`<div class="panel"><div class="headrow"><h2>${esc(fatCat)} — subcategorias</h2><button class="btn" onclick="fatCat='';render()">Fechar detalhe</button></div>${fatCompareTable(fatGroup(fa,'subcategory'),fatGroup(fb,'subcategory'),'Subcategoria',false)}<h2 style="margin-top:18px">Compras de ${esc(fatCat)}</h2><div class="tablewrap"><table><thead><tr><th>Fatura</th><th>Cartão</th><th>Data</th><th>Descrição</th><th>Subcategoria</th><th>Valor</th></tr></thead><tbody>${list.map(x=>`<tr><td>${mesLabel(x.month)}</td><td>${esc(BILL_CARDS[x.card]?.name||x.card)}</td><td>${esc(x.date||'')}</td><td>${esc(x.name)}</td><td>${esc(x.subcategory||'—')}</td><td>${fmt(x.amount)}</td></tr>`).join('')}</tbody></table></div></div>`}
+ return `<div class="panel"><h2>Faturas de cartão — comparativo por categoria</h2><p class="muted">Considera somente as compras das faturas conciliadas (aba “Faturas de cartão”). O mês é o mês da fatura.</p><div class="anafilters"><div class="field"><label>Comparar</label><select onchange="fatA=this.value;render()">${monthOpt(fatA)}</select></div><div class="field"><label>com</label><select onchange="fatB=this.value;render()">${monthOpt(fatB)}</select></div>${cardSel}</div>${missing.length?`<p class="hint">Atenção: ${missing.map(esc).join(', ')} não tem fatura conciliada em um dos meses, e a soma fica incompleta.</p>`:''}${drafts?`<p class="hint">${drafts} fatura(s) em rascunho não entram na análise.</p>`:''}</div>
+ <div class="cards">${k('Total '+mesLabel(fatA),tA)}${k('Total '+mesLabel(fatB),tB)}<div class="card"><label>Diferença</label>${fatDiff(tB-tA)}<small>${fatVar(tA,tB)}</small></div><div class="card"><label>Compras em ${mesLabel(fatB)}</label><strong>${B.length}</strong><small>${A.length} em ${mesLabel(fatA)}</small></div></div>
+ <div class="panel"><h2>Por cartão</h2><div class="tablewrap"><table><thead><tr><th>Cartão</th><th>${mesLabel(fatA)}</th><th>${mesLabel(fatB)}</th><th>Diferença</th><th>Variação</th></tr></thead><tbody>${perCard}</tbody></table></div></div>
+ <div class="panel"><h2>O que mudou por categoria</h2>${fatCompareTable(fatGroup(A,'category'),fatGroup(B,'category'),'Categoria',true)}</div>${detail}`}
 function anaSet(id,value){if(id==='chart')anaChart=value;if(id==='month')anaMonth=value;if(id==='kind'){anaKind=value;anaCategory='todas'}if(id==='status')anaStatus=value;if(id==='category')anaCategory=value;if(id==='mode')anaMode=value;if(id==='day')anaDay=value;if(id==='week')anaWeekStart=value;if(id==='start')anaStart=value;if(id==='end')anaEnd=value;render()}
 function analise(){let rows=analysisRows(),categories=groupSum(rows,'category'),current=rows.filter(x=>anaCategory==='todas'||classOf(x).category===anaCategory),subs=groupSum(current,'subcategory'),total=current.reduce((s,x)=>s+Number(x.amount),0),real=current.filter(x=>x.status==='realizado').reduce((s,x)=>s+Number(x.amount),0),planned=total-real;
  let catOptions=Object.keys(CATEGORY_TREE[anaKind]||{});
- return `<div class="panel"><div class="anahdr"><div><h2>Análise por categorias</h2><p class="muted">Receitas e despesas classificadas; faturas aparecem como pagamentos, e não como compras individuais. A análise de compras virá quando importarmos as faturas fechadas.</p></div></div>${analysisDateControls()}<div class="field" style="max-width:230px;margin-top:14px"><label>Visualização</label><select onchange="anaSet('chart',this.value)"><option value="barras" ${anaChart==='barras'?'selected':''}>Barras</option><option value="pizza" ${anaChart==='pizza'?'selected':''}>Pizza (valor e %)</option></select></div></div><div class="cards">${k('Total no filtro',total,anaKind==='entrada'?'green':'red')}${k('Realizado',real)}${k('Ainda previsto',planned)}<div class="card"><label>Quantidade de lançamentos</label><strong>${current.length}</strong></div></div><div class="grid2"><div class="panel"><h2>${anaKind==='saida'?'Despesas':'Receitas'} por categoria</h2>${anaChart==='pizza'?analysisPie(categories):analysisBars(categories,rows.reduce((s,x)=>s+Number(x.amount),0))}</div><div class="panel"><h2>Por subcategoria ${anaCategory==='todas'?'(todas)':'— '+esc(anaCategory)}</h2>${anaChart==='pizza'?analysisPie(subs):analysisBars(subs,total)}</div></div><div class="panel"><h2>Detalhamento</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Subcategoria</th><th>Situação</th><th>Valor</th></tr></thead><tbody>${current.map(x=>{let c=classOf(x);return `<tr><td>${dateBR(x.date)}</td><td>${esc(x.name)}</td><td>${esc(c.category||'Sem classificação')}</td><td>${esc(c.subcategory||'—')}</td><td>${x.status==='realizado'?'Realizado':'Previsto'}</td><td>${fmt(x.amount)}</td></tr>`}).join('')||'<tr><td colspan="6">Sem lançamentos neste filtro.</td></tr>'}</tbody></table></div></div><p class="hint">Para mudar uma categoria ou subcategoria, abra <b>Fluxo futuro</b> e edite diretamente na linha do lançamento. As categorias seguem sua planilha atualizada.</p>`;
+ return `<div class="panel"><div class="anahdr"><div><h2>Análise por categorias</h2><p class="muted">Receitas e despesas classificadas; faturas conciliadas e vinculadas são detalhadas por compra; no fluxo permanece somente o pagamento fechado.</p></div></div>${analysisDateControls()}<div class="field" style="max-width:230px;margin-top:14px"><label>Visualização</label><select onchange="anaSet('chart',this.value)"><option value="barras" ${anaChart==='barras'?'selected':''}>Barras</option><option value="pizza" ${anaChart==='pizza'?'selected':''}>Pizza (valor e %)</option></select></div></div><div class="cards">${k('Total no filtro',total,anaKind==='entrada'?'green':'red')}${k('Realizado',real)}${k('Ainda previsto',planned)}<div class="card"><label>Quantidade de lançamentos</label><strong>${current.length}</strong></div></div><div class="grid2"><div class="panel"><h2>${anaKind==='saida'?'Despesas':'Receitas'} por categoria</h2>${anaChart==='pizza'?analysisPie(categories):analysisBars(categories,rows.reduce((s,x)=>s+Number(x.amount),0))}</div><div class="panel"><h2>Por subcategoria ${anaCategory==='todas'?'(todas)':'— '+esc(anaCategory)}</h2>${anaChart==='pizza'?analysisPie(subs):analysisBars(subs,total)}</div></div><div class="panel"><h2>Detalhamento</h2><div class="tablewrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Subcategoria</th><th>Situação</th><th>Valor</th></tr></thead><tbody>${current.map(x=>{let c=classOf(x);return `<tr><td>${dateBR(x.date)}</td><td>${esc(x.name)}</td><td>${esc(c.category||'Sem classificação')}</td><td>${esc(c.subcategory||'—')}</td><td>${x.status==='realizado'?'Realizado':'Previsto'}</td><td>${fmt(x.amount)}</td></tr>`}).join('')||'<tr><td colspan="6">Sem lançamentos neste filtro.</td></tr>'}</tbody></table></div></div><p class="hint">Para mudar uma categoria ou subcategoria, abra <b>Fluxo futuro</b> e edite diretamente na linha do lançamento. As categorias seguem sua planilha atualizada.</p>`;
 }
 
-function go(t){tab=t;render()}function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab===tab));document.getElementById('content').innerHTML=tab==='inicio'?inicio():tab==='fluxo'?fluxo():tab==='analise'?analise():cadastro();if(tab==='cadastro'){updateNewCategory();toggleRepeat()}}
+function go(t){tab=t;render();if(t==='casa')houseLoad()}function render(){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('sel',b.dataset.tab===tab));document.getElementById('content').innerHTML=tab==='inicio'?inicio():tab==='fluxo'?fluxo():tab==='analise'?(anaViewBar()+(anaView==='faturas'?faturasAnalise():analise())):tab==='faturas'?faturas():tab==='casa'?houseView():cadastro();if(tab==='cadastro'){updateNewCategory();toggleRepeat()}}
 function saveBalances(){for(let a of state.accounts){let n=Number(document.getElementById('bal_'+a.id).value);if(!Number.isFinite(n))return alert('Saldo inválido');a.balance=n}save();render()}
 function updateNewCategory(){let k=document.getElementById('kind').value,c=document.getElementById('newCat');c.innerHTML=categoryOpts(k,'');updateNewSubcategory()}
 function updateNewSubcategory(){let k=document.getElementById('kind').value,c=document.getElementById('newCat').value;document.getElementById('newSub').innerHTML=subOpts(k,c,'')}
@@ -167,21 +247,340 @@ function toggleRepeat(){document.getElementById('repeatConfig').style.display=do
 function monthShiftDate(d,n){let y=+d.slice(0,4),m=+d.slice(5,7),day=+d.slice(8);let target=new Date(y,m-1+n,1,12);let last=new Date(target.getFullYear(),target.getMonth()+1,0).getDate();target.setDate(Math.min(day,last));return target.getFullYear()+'-'+String(target.getMonth()+1).padStart(2,'0')+'-'+String(target.getDate()).padStart(2,'0')}
 function updateRepeatPreview(){let r=document.getElementById('repeatFlag').checked,n=r?Number(document.getElementById('repeatCount').value):1;document.getElementById('repeatPreview').textContent=Number.isInteger(n)&&n>=1&&n<=60?`Serão criados ${n} lançamento(s) ${r?'mensais':'único(s)'}.`: 'Informe entre 1 e 60 meses.'}
 function addEvent(){let name=document.getElementById('name').value.trim(),date=document.getElementById('date').value,amount=Number(document.getElementById('amount').value),kind=document.getElementById('kind').value,account=document.getElementById('account').value,category=document.getElementById('newCat').value,subcategory=document.getElementById('newSub').value,repeat=document.getElementById('repeatFlag').checked,count=repeat?Number(document.getElementById('repeatCount').value):1;
- if(!name||date<=START||!(amount>0)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return alert('Informe descrição, data futura e valor positivo.');
+ if(!name||date<START||!(amount>0)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return alert('Informe descrição, data futura e valor positivo.');
  if(!category||!subcategory)return alert('Selecione categoria e subcategoria.');
  if(!Number.isInteger(count)||count<1||count>60)return alert('Selecione entre 1 e 60 meses.');
  let dates=Array.from({length:count},(_,i)=>monthShiftDate(date,i));let lastMonth=dates.at(-1).slice(0,7);let horizon=(Number(lastMonth.slice(0,4))-2026)*12+Number(lastMonth.slice(5))-10+1;if(horizon>120)return alert('O fluxo permite até 10 anos a partir de outubro/2026.');state.months=Math.max(Number(state.months)||6,horizon);
  let group=repeat?'serie_'+uid():null;
  for(let i=0;i<count;i++){let id='manual_'+uid();state.events.push({id,name,date:dates[i],amount,kind,account,seriesId:group});state.classifications[id]={category,subcategory}}
  save();filterMonth=date.slice(0,7);go('fluxo')}
-function addTransfer(){let name=document.getElementById('tname').value.trim(),date=document.getElementById('tdate').value,amount=Number(document.getElementById('tamount').value),from=document.getElementById('tfrom').value,to=document.getElementById('tto').value;if(!name||date<=START||!(amount>0)||from===to)return alert('Confira descrição, data, valor e contas diferentes.');let horizon=(Number(date.slice(0,4))-2026)*12+Number(date.slice(5,7))-10+1;if(horizon>120)return alert('O fluxo permite até 10 anos a partir de outubro/2026.');state.months=Math.max(Number(state.months)||6,horizon);let id='tr_'+uid();state.events.push({id:id+'_out',transferId:id,name,date,amount,kind:'saida',account:from},{id:id+'_in',transferId:id,name,date,amount,kind:'entrada',account:to});save();filterMonth=date.slice(0,7);go('fluxo')}
-function edit(id){let e=projected().find(x=>x.id===id);if(!e)return;if(e.transferId)return alert('Para alterar uma transferência, ajuste o par vinculado na próxima versão. Evite editar apenas uma ponta.');document.getElementById('eid').value=id;document.getElementById('dialogTitle').textContent=e.name;document.getElementById('edate').value=e.date;document.getElementById('eamount').value=e.amount;document.getElementById('estatus').value=e.status;document.getElementById('eaccount').innerHTML=state.accounts.map(a=>`<option value="${a.id}" ${e.account===a.id?'selected':''}>${esc(a.name)}</option>`).join('');document.getElementById('editDlg').showModal()}
-function confirmEdit(ev){ev.preventDefault();let id=document.getElementById('eid').value,date=document.getElementById('edate').value,amount=Number(document.getElementById('eamount').value),account=document.getElementById('eaccount').value,status=document.getElementById('estatus').value;if(date<=START||!Number.isFinite(amount)||amount<0)return alert('Dados inválidos');state.overrides[id]={date,amount,account,status};save();document.getElementById('editDlg').close();filterMonth=date.slice(0,7);render()}
+function addTransfer(){let name=document.getElementById('tname').value.trim(),date=document.getElementById('tdate').value,amount=Number(document.getElementById('tamount').value),from=document.getElementById('tfrom').value,to=document.getElementById('tto').value;if(!name||date<START||!(amount>0)||from===to)return alert('Confira descrição, data, valor e contas diferentes.');let horizon=(Number(date.slice(0,4))-2026)*12+Number(date.slice(5,7))-10+1;if(horizon>120)return alert('O fluxo permite até 10 anos a partir de outubro/2026.');state.months=Math.max(Number(state.months)||6,horizon);let id='tr_'+uid();state.events.push({id:id+'_out',transferId:id,name,date,amount,kind:'saida',account:from},{id:id+'_in',transferId:id,name,date,amount,kind:'entrada',account:to});save();filterMonth=date.slice(0,7);go('fluxo')}
+function edit(id){let e=projected().find(x=>x.id===id);if(!e)return;if(e.transferId)return editTransfer(e.transferId);document.getElementById('eid').value=id;document.getElementById('dialogTitle').textContent=e.name;document.getElementById('edate').value=e.date;document.getElementById('eamount').value=e.amount;document.getElementById('estatus').value=e.status;document.getElementById('eaccount').innerHTML=state.accounts.map(a=>`<option value="${a.id}" ${e.account===a.id?'selected':''}>${esc(a.name)}</option>`).join('');document.getElementById('editDlg').showModal()}
+function transferPair(transferId){
+ const parts=state.events.filter(x=>x.transferId===transferId);
+ if(parts.length!==2)return null;
+ const outgoing=parts.find(x=>x.kind==='saida'),incoming=parts.find(x=>x.kind==='entrada');
+ if(!outgoing||!incoming||outgoing.id===incoming.id)return null;
+ return {outgoing,incoming};
+}
+function editTransfer(transferId){
+ const pair=transferPair(transferId);
+ if(!pair)return alert('Não foi possível localizar as duas pontas dessa transferência. Nenhum dado foi alterado.');
+ const out=projected().find(x=>x.id===pair.outgoing.id);
+ const inc=projected().find(x=>x.id===pair.incoming.id);
+ if(!out||!inc)return alert('Transferência fora do período disponível. Nenhum dado foi alterado.');
+ document.getElementById('transferEditId').value=transferId;
+ document.getElementById('transferEditDate').value=out.date;
+ document.getElementById('transferEditAmount').value=out.amount;
+ document.getElementById('transferEditStatus').value=(out.status==='realizado'&&inc.status==='realizado')?'realizado':'previsto';
+ const options=state.accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join('');
+ document.getElementById('transferEditFrom').innerHTML=options;
+ document.getElementById('transferEditTo').innerHTML=options;
+ document.getElementById('transferEditFrom').value=out.account;
+ document.getElementById('transferEditTo').value=inc.account;
+ document.getElementById('transferDlg').showModal();
+}
+function confirmTransferEdit(ev){
+ ev.preventDefault();
+ const id=document.getElementById('transferEditId').value;
+ const pair=transferPair(id);
+ if(!pair)return alert('Transferência incompleta: não foi possível salvar as duas pontas.');
+ const date=document.getElementById('transferEditDate').value;
+ const amount=Number(document.getElementById('transferEditAmount').value);
+ const from=document.getElementById('transferEditFrom').value;
+ const to=document.getElementById('transferEditTo').value;
+ const status=document.getElementById('transferEditStatus').value;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||date<START||!Number.isFinite(amount)||amount<=0||!['previsto','realizado'].includes(status)||from===to||!state.accounts.some(a=>a.id===from)||!state.accounts.some(a=>a.id===to))return alert('Confira data, valor positivo, contas diferentes e situação.');
+ const horizon=(Number(date.slice(0,4))-2026)*12+Number(date.slice(5,7))-10+1;
+ if(horizon>120)return alert('O fluxo permite até 10 anos a partir de outubro/2026.');
+ state.months=Math.max(Number(state.months)||6,horizon);
+ state.overrides[pair.outgoing.id]={date,amount,account:from,status};
+ state.overrides[pair.incoming.id]={date,amount,account:to,status};
+ save();
+ document.getElementById('transferDlg').close();
+ filterMonth=date.slice(0,7);
+ render();
+}
+function confirmEdit(ev){ev.preventDefault();let id=document.getElementById('eid').value,date=document.getElementById('edate').value,amount=Number(document.getElementById('eamount').value),account=document.getElementById('eaccount').value,status=document.getElementById('estatus').value;if(date<START||!Number.isFinite(amount)||amount<0)return alert('Dados inválidos');state.overrides[id]={date,amount,account,status};save();document.getElementById('editDlg').close();filterMonth=date.slice(0,7);render()}
 function exportJSON(){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify({app:'Meu Financeiro Simples',version:1,exportedAt:new Date().toISOString(),state},null,2)],{type:'application/json'}));a.href=url;a.download='meu-financeiro-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function importJSON(event){let f=event.target.files[0];if(!f)return;f.text().then(t=>{let o=JSON.parse(t);if(!o.state||!Array.isArray(o.state.accounts)||!Array.isArray(o.state.events))throw Error('Formato inválido');if(!confirm('Substituir os dados locais pelos do backup?'))return;state=o.state;if(!state.classifications)state.classifications={};save();render()}).catch(e=>alert('Não foi possível restaurar o backup: '+e.message))}
 
 let cloudClient=null,cloudUser=null,saveSequence=Promise.resolve(),cloudReady=false,cloudBusy=false;
 function cloudMessage(msg){let el=document.getElementById('cloudMsg');if(el)el.textContent=msg}
+
+let draftBill=null;
+const BILL_CARDS={latam:{name:'LATAM Pass',day:6},pda:{name:'Pão de Açúcar',day:6},c6:{name:'C6 Carbon',day:10}};
+const ptMoney=x=>Number(String(x).replace(/\./g,'').replace(',','.'));
+function cardBillRows(){return [...(state.cardBills||[])].sort((a,b)=>b.month.localeCompare(a.month));}
+function billTotal(b){return (b.items||[]).filter(x=>x.include!==false).reduce((a,x)=>a+Number(x.amount||0),0)}
+// Histórico de comerciantes: usa apenas compras classificadas em faturas conciliadas.
+// As regras ficam no mesmo payload financeiro do usuário (sem servidor/IA externa).
+function billMerchantKey(name){
+ let n=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+ n=n.replace(/\b(?:PARC(?:ELA)?|PARCELADO|PARCELAMENTO)\s*\d{1,2}\s*(?:DE|\/|\-)\s*\d{1,2}\b/g,' ')
+   .replace(/\b\d{1,2}\s*\/\s*\d{1,2}\b/g,' ')
+   .replace(/\b(?:COMPRA|CARTAO|CREDITO|DEBITO|ONLINE|PAGAMENTO)\b/g,' ')
+   .replace(/\b(?:LTDA|EIRELI|ME|SA|S A)\b/g,' ')
+   .replace(/\d+/g,' ').replace(/[^A-Z ]/g,' ').replace(/\s+/g,' ').trim();
+ return n.length>=4?n:'';
+}
+function billHistoryRules(){
+ const grouped=new Map();
+ for(const b of (state.cardBills||[]).filter(b=>b.status==='finalizado').sort((a,b)=>(a.month||'').localeCompare(b.month||''))){
+  for(const item of b.items||[]){
+   if(item.include===false||!item.category||!item.subcategory)continue;
+   const key=billMerchantKey(item.name);
+   if(!key||!(CATEGORY_TREE.saida[item.category]||[]).includes(item.subcategory))continue;
+   const prior=grouped.get(key)||new Map(),pair=JSON.stringify([item.category,item.subcategory]);
+   prior.set(pair,(prior.get(pair)||0)+1);grouped.set(key,prior);
+  }
+ }
+ const learned=new Map();
+ for(const [key,counts] of grouped){
+  const sorted=[...counts].sort((a,b)=>b[1]-a[1]);
+  // Se o mesmo estabelecimento tem duas classificações empatadas, pedir decisão manual.
+  if(sorted.length>1&&sorted[0][1]===sorted[1][1])continue;
+  const [category,subcategory]=JSON.parse(sorted[0][0]);learned.set(key,{category,subcategory});
+ }
+ return learned;
+}
+function billApplyHistory(items){
+ const rules=billHistoryRules();let applied=0;
+ for(const it of items){
+  if(it.category||it.include===false)continue;
+  const hit=rules.get(billMerchantKey(it.name));if(!hit)continue;
+  it.category=hit.category;it.subcategory=hit.subcategory;it.autoClassified=true;applied++;
+ }
+ return applied;
+}
+function billOptions(b){return `<option value="">Sem vínculo (escolha a fatura no fluxo)</option>${projected().filter(x=>x.kind==='saida'&&x.date.startsWith(b.month)&&(/fatura|cart[aã]o/i.test(x.name)||classOf(x).subcategory==='Cartão de Crédito')).map(x=>`<option value="${esc(x.id)}" ${b.cashEventId===x.id?'selected':''}>${esc(x.name)} · ${dateBR(x.date)} · ${fmt(x.amount)}</option>`).join('')}`}
+function faturas(){let bills=cardBillRows();return `<div class="panel"><h2>Faturas de cartão</h2><p class="muted">As compras de estabelecimentos já classificados em faturas conciliadas serão preenchidas automaticamente. Revise as sugestões antes de concluir. Nada aqui cria entradas ou saídas no fluxo: ele continua usando o pagamento integral cadastrado. O PDF é processado no navegador; apenas a lista de lançamentos e categorias é salva no seu Supabase.</p><div class="formgrid"><div class="field"><label>Cartão</label><select id="billCard"><option value="latam">LATAM Pass</option><option value="pda">Pão de Açúcar</option><option value="c6">C6 Carbon</option></select></div><div class="field"><label>Mês do vencimento / análise</label><input type="month" id="billMonth" value="${anaMonth}"></div><div class="field"><label>PDF da fatura fechada</label><input type="file" id="billFile" accept="application/pdf,.pdf"></div><div class="field"><label>Senha do PDF, se houver</label><input id="billPassword" type="password" placeholder="Senha local (não será salva)"></div></div><p><button class="btn main" onclick="startBillImport()">Ler PDF para revisar</button></p><p id="billLoading" class="hint"></p></div>${draftBill?billEditor(draftBill):''}<div class="panel"><h2>Faturas salvas</h2>${bills.length?bills.map(b=>`<div style="border-bottom:1px solid #e9e0d3;padding:13px 0"><b>${BILL_CARDS[b.card]?.name||esc(b.card)} · ${esc(b.month)}</b> — ${fmt(b.total)} <span class="pill">${b.status==='finalizado'?'Conciliada':'Rascunho'}</span><div style="margin-top:8px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn" onclick="editBill('${b.id}')">Revisar</button><button class="btn" onclick="deleteBill('${b.id}')">Excluir</button></div></div>`).join(''):'Nenhuma fatura importada.'}</div>`}
+function billEditor(b){let sum=billTotal(b),delta=+(sum-Number(b.total||0)).toFixed(2),classified=b.items.filter(x=>x.include!==false&&x.category).length;return `<div class="panel"><h2>Revisão — ${BILL_CARDS[b.card].name} / ${esc(b.month)}</h2><p class="muted">As classificações sugeridas vêm do seu histórico de faturas conciliadas. Revise e corrija quando necessário; itens desconhecidos permanecem sem categoria. Inclua itens faltantes ou ajuste créditos com valores negativos.</p><div class="formgrid"><div class="field"><label>Valor fechado da fatura (R$)</label><input id="billExpected" type="number" min="0" step="0.01" value="${b.total}" onchange="setBillTotal(this.value)"></div><div class="field"><label>Pagamento no fluxo financeiro</label><select id="billCashLink" onchange="draftBill.cashEventId=this.value">${billOptions(b)}</select></div></div><div class="cards">${k('Total da fatura',b.total)}${k('Soma dos itens revisados',sum)}${k('Diferença a conciliar',delta,Math.abs(delta)>.009?'red':'green')}<div class="card"><label>Itens classificados</label><strong>${classified} / ${b.items.filter(x=>x.include!==false).length}</strong></div></div><p class="hint">✓ ${b.items.filter(x=>x.autoClassified&&x.include!==false).length} compras classificadas automaticamente pelo histórico. É possível alterar qualquer sugestão.</p><p class="hint">O item vinculado do fluxo será substituído pelas compras na análise apenas quando a fatura for conciliada. Se não houver vínculo, evite duplicidade: selecione a fatura correspondente antes de concluir.</p><div class="tablewrap"><table><thead><tr><th>Data</th><th>Descrição</th><th>Valor</th><th>Categoria</th><th>Subcategoria</th><th>Usar</th><th></th></tr></thead><tbody>${b.items.map((it,i)=>`<tr><td><input style="min-width:95px;width:105px" value="${esc(it.date||'')}" onchange="billSet(${i},'date',this.value)"></td><td><input style="min-width:170px" value="${esc(it.name)}" onchange="billSet(${i},'name',this.value)"></td><td><input style="width:115px" type="number" step="0.01" value="${it.amount}" onchange="billSet(${i},'amount',this.value)"></td><td><select onchange="billCat(${i},this.value)">${categoryOpts('saida',it.category)}</select></td><td><select onchange="billSet(${i},'subcategory',this.value)">${subOpts('saida',it.category,it.subcategory)}</select></td><td><input type="checkbox" ${it.include!==false?'checked':''} onchange="billSet(${i},'include',this.checked)"></td><td><button class="btn" onclick="billRemove(${i})">Remover</button></td></tr>`).join('')}</tbody></table></div><p><button class="btn" onclick="billAdd()">+ Adicionar item manualmente</button></p><div class="flex"><button class="btn" onclick="billSave(false)">Salvar rascunho</button><button class="btn main" onclick="billSave(true)">Concluir e aplicar às Categorias</button><button class="btn" onclick="draftBill=null;render()">Cancelar</button></div></div>`}
+function billSet(i,k,v){if(!draftBill)return;if(['name','subcategory'].includes(k))draftBill.items[i].autoClassified=false;draftBill.items[i][k]=k==='amount'?Number(v):v;if(['amount','include'].includes(k))render()}
+function billCat(i,v){let x=draftBill.items[i];x.autoClassified=false;x.category=v;x.subcategory=(CATEGORY_TREE.saida[v]||[])[0]||'';render()}
+function billRemove(i){draftBill.items.splice(i,1);render()}
+function billAdd(){draftBill.items.push({id:uid(),date:'',name:'Novo lançamento',amount:0,category:'',subcategory:'',include:true});render()}
+function setBillTotal(v){draftBill.total=Number(v);render()}
+function editBill(id){draftBill=structuredClone(state.cardBills.find(x=>x.id===id));render()}
+function deleteBill(id){if(!confirm('Excluir esta fatura e seu detalhamento? O fluxo financeiro não será alterado.'))return;state.cardBills=state.cardBills.filter(x=>x.id!==id);save();draftBill=null;render()}
+function billSave(finalize){if(!draftBill)return;draftBill.cashEventId=document.getElementById('billCashLink')?.value||'';
+ let sum=billTotal(draftBill),diff=Math.abs(sum-Number(draftBill.total));if(finalize){if(diff>.011)return alert('A conciliação ainda tem diferença de '+fmt(diff)+'. Corrija antes de concluir.');if(draftBill.items.some(x=>x.include!==false&&!x.category))return alert('Classifique todos os itens utilizados.');if(!draftBill.cashEventId)return alert('Vincule a fatura ao pagamento correspondente no Fluxo financeiro para evitar duplicação na análise.');let used=(state.cardBills||[]).find(x=>x.id!==draftBill.id&&x.status==='finalizado'&&x.cashEventId===draftBill.cashEventId);if(used)return alert('Esse pagamento já está vinculado a outra fatura.');let row=projected().find(x=>x.id===draftBill.cashEventId);if(row&&Math.abs(Number(row.amount)-Number(draftBill.total))>.02&&!confirm('O pagamento no fluxo ('+fmt(row.amount)+') difere da fatura ('+fmt(draftBill.total)+'). Prosseguir sem alterar o fluxo?'))return;}
+ draftBill.status=finalize?'finalizado':'rascunho';if(!state.cardBills)state.cardBills=[];let ix=state.cardBills.findIndex(x=>x.id===draftBill.id);if(ix<0)state.cardBills.push(structuredClone(draftBill));else state.cardBills[ix]=structuredClone(draftBill);save();draftBill=null;render();alert(finalize?'Fatura conciliada. Confira a aba Categorias.':'Rascunho salvo.')}
+function parseBillLines(pages,card){
+ const items=[],money='(-?\\d{1,3}(?:\\.\\d{3})*,\\d{2})';
+ const itemRx=new RegExp('^\\s*(\\d{2})\\s*[/\\- ]\\s*(\\d{2})\\s+(.+?)\\s+'+money+'(?:\\s+.*)?$','i');
+ const months={jan:'01',fev:'02',mar:'03',abr:'04',mai:'05',jun:'06',jul:'07',ago:'08',set:'09',out:'10',nov:'11',dez:'12'};
+ // Nos documentos Itaú, a coluna esquerda termina perto de 60% da largura.
+ // Tratamos cada coluna separadamente para que "Próximas faturas" da direita
+ // não interrompa os lançamentos atuais da esquerda.
+ for(let pg=0;pg<pages.length;pg++){
+  const columns=pages[pg];
+  if(card!=='c6'&&pg!==1)continue;
+  if(card==='c6'&&(pg<5||pg>7))continue;
+  for(const lines of columns){
+   let section=card==='c6'?'compras':'fora';
+   for(const raw of lines){
+    const t=raw.trim();if(!t)continue;
+    if(card!=='c6'){
+     if(/compras parceladas\s*-\s*pr[oó]ximas|pr[oó]xima fatura|total para pr[oó]ximas|limites de cr[eé]dito/i.test(t)){section='fora';continue;}
+     if(/lan[cç]amentos internacionais/i.test(t)){section='internacional';continue;}
+     if(/lan[cç]amentos\s*:\s*produtos e servi[cç]os/i.test(t)){section='servicos';continue;}
+     if(/lan[cç]amentos\s*:\s*compras e saques/i.test(t)){section='compras';continue;}
+     if(/total dos lan[cç]amentos atuais/i.test(t)){section='fora';continue;}
+     if(section==='fora')continue;
+     if(section==='internacional'&&/repasse de IOF/i.test(t)){
+      const m=t.match(/(-?[\d.]+,\d{2})\s*$/);
+      if(m)items.push({id:uid(),date:'',name:'IOF sobre compra internacional',amount:ptMoney(m[1]),category:'',subcategory:'',include:true});
+      continue;
+     }
+     if(/^(total|lan[cç]amentos no cart[aã]o|lan[cç]amentos produtos e servi[cç]os|D[oó]lar de Convers[aã]o)/i.test(t))continue;
+    }
+    let m=itemRx.exec(t);
+    if(!m&&card==='c6'){
+     const c=t.match(/^\s*(\d{2})\s+(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\s+(.+?)\s+(-?[\d.]+,\d{2})\s*$/i);
+     if(c)m=[c[0],c[1],months[c[2].toLowerCase()],c[3],c[4]];
+    }
+    if(!m)continue;
+    const name=m[3].trim();
+    if(/total|subtotal|limite|simula|pagamento via conta|fatura anterior|compras parceladas/i.test(name))continue;
+    let amount=ptMoney(m[4]);if(!Number.isFinite(amount)||!amount)continue;
+    if(card==='c6'){
+     if(/estorno/i.test(name))amount=-Math.abs(amount);
+     if(/cr[eé]dito refinanciamento/i.test(name))continue;
+    }
+    items.push({id:uid(),date:m[1]+'/'+m[2],name,amount,category:'',subcategory:'',include:true});
+   }
+  }
+ }
+ return items;
+}
+// Extração de segurança para PDFs Itaú: aproxima itens de texto pela posição real,
+// sem depender de coincidência exata na mesma linha do PDF.js.
+// Extrator alternativo: não exige reconhecimento exato dos títulos das seções.
+// Usa a posição geométrica dos itens e só considera linhas com data + descrição + valor.
+function parseItauSpatial(pages){
+ const result=[];
+ const amounts=/^-?\d{1,3}(?:\.\d{3})*,\d{2}$/;
+ const dates=/^\d{2}\s*\/\s*\d{2}$/;
+ const norm=t=>String(t||'').replace(/\s+/g,' ').trim();
+ const normalized=t=>norm(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const moneyValue=t=>ptMoney(String(t).replace(/\s+/g,''));
+ for(const page of pages){
+  if(page.pageNum!==2)continue;
+  const midpoint=page.width*.56;
+  for(let col=0;col<2;col++){
+   const tokens=page.tokens.filter(t=>col===0?t.x<midpoint:t.x>=midpoint);
+   const rows=[];
+   for(const t of tokens){
+    let row=rows.find(r=>Math.abs(r.y-t.y)<=3.2);
+    if(!row){row={y:t.y,tokens:[]};rows.push(row)}
+    row.tokens.push(t);
+   }
+   rows.sort((a,b)=>b.y-a.y);
+   for(const r of rows){r.tokens.sort((a,b)=>a.x-b.x);r.text=norm(r.tokens.map(t=>t.text).join(' '));r.simple=normalized(r.text)}
+   // Alguns PDFs dividem a palavra "Lançamentos" em múltiplos tokens. Aceitar variações.
+   const hasSection=(r,kind)=>{
+    const t=r.simple.replace(/[^a-z]/g,'');
+    if(kind==='purchases')return /lancamentoscomprasesaques/.test(t);
+    if(kind==='international')return /lancamentosinternacionais/.test(t);
+    if(kind==='services')return /lancamentosprodutoseservicos/.test(t);
+    if(kind==='future')return /comprasparceladasproximasfaturas|totalparaproximasfaturas/.test(t);
+    if(kind==='end')return /totaldoslancamentosatuais/.test(t);
+    return false;
+   };
+   let active=col===0?'purchases':'outside', headings=0;
+   for(const r of rows){
+    if(hasSection(r,'future')){active='outside';headings++;continue}
+    if(hasSection(r,'end')){active='outside';headings++;continue}
+    if(hasSection(r,'international')){active='international';headings++;continue}
+    if(hasSection(r,'services')){active='services';headings++;continue}
+    if(hasSection(r,'purchases')){active='purchases';headings++;continue}
+    if(col===1&&active==='outside')continue;
+    if(col===0&&active==='outside')continue;
+    const t=r.text;
+    if(/repasse\s+de\s+IOF/i.test(t)&&active==='international'){
+     const m=t.match(/(-?[\d.]+,\d{2})\s*$/);
+     if(m)result.push({id:uid(),date:'',name:'IOF sobre compra internacional',amount:moneyValue(m[1]),category:'',subcategory:'',include:true});
+     continue;
+    }
+    let m=t.match(/(?:^|\s)(\d{2})\s*\/\s*(\d{2})\s+(.+?)\s+(-?[\d.]+,\d{2})\s*$/);
+    if(!m){
+     const di=r.tokens.findIndex(v=>dates.test(norm(v.text)));
+     if(di>=0){
+      const vi=r.tokens.findIndex((v,i)=>i>di&&amounts.test(norm(v.text)));
+      if(vi>di+1){
+       const dt=norm(r.tokens[di].text).replace(/\s/g,'');
+       m=[t,...dt.split('/'),norm(r.tokens.slice(di+1,vi).map(v=>v.text).join(' ')),norm(r.tokens[vi].text)];
+      }
+     }
+    }
+    if(!m)continue;
+    const name=norm(m[3]),amount=moneyValue(m[4]);
+    if(!name||!Number.isFinite(amount)||!amount)continue;
+    if(/^(total|subtotal|limite|simula|pagamento|fatura anterior|valor|dolar)/i.test(normalized(name)))continue;
+    result.push({id:uid(),date:m[1]+'/'+m[2],name,amount,category:'',subcategory:'',include:true});
+   }
+  }
+ }
+ return result;
+}
+async function startBillImport(){let f=document.getElementById('billFile')?.files[0],card=document.getElementById('billCard').value,month=document.getElementById('billMonth').value,password=document.getElementById('billPassword').value;if(!f||!month)return alert('Escolha o PDF e o mês.');if(!(window.pdfjsLib))return alert('Não foi possível carregar o leitor de PDFs. Verifique sua conexão.');document.getElementById('billLoading').textContent='Lendo fatura…';try{pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';let data=new Uint8Array(await f.arrayBuffer());let pdf=await pdfjsLib.getDocument({data,password}).promise;let pages=[],rawPages=[];for(let i=1;i<=pdf.numPages;i++){let page=await pdf.getPage(i);let items=(await page.getTextContent()).items.filter(x=>x.str.trim());rawPages.push({pageNum:i,width:page.view[2]-page.view[0],tokens:items.map(t=>({x:t.transform[4],y:t.transform[5],text:t.str}))});let grouped=[new Map(),new Map()];for(let x of items){let y=Math.round(x.transform[5]/2)*2;let col=card==='c6'?0:(x.transform[4]<(page.view[2]-page.view[0])*0.56?0:1);let rows=grouped[col],row=rows.get(y)||[];row.push({x:x.transform[4],text:x.str});rows.set(y,row)}pages.push(grouped.map(rows=>[...rows].sort((a,b)=>b[0]-a[0]).map(([y,row])=>row.sort((a,b)=>a.x-b.x).map(x=>x.text).join(' '))));}
+ let all=pages.flat(2).join(' '),totals=card==='c6'?all.match(/valor da fatura\s*:?\s*R\$\s*([\d.]+,\d{2})/i):all.match(/total desta fatura\s*([\d.]+,\d{2})/i);let total=totals?ptMoney(totals[1]):0;
+ let items=parseBillLines(pages,card);if(card!=='c6'){let spatial=parseItauSpatial(rawPages);if(spatial.length>items.length)items=spatial;}
+ if((state.cardBills||[]).some(b=>b.card===card&&b.month===month)&&!confirm('Já existe uma fatura desse cartão e mês. Quer revisar uma nova importação sem apagar a anterior?'))return;
+ let autoCount=billApplyHistory(items);draftBill={id:uid(),card,month,day:BILL_CARDS[card].day,total,items,cashEventId:'',status:'rascunho'};render();if(autoCount)alert(autoCount+' compra(s) classificada(s) automaticamente pelo seu histórico. Revise antes de concluir.');if(!items.length)alert('PDF aberto ('+pdf.numPages+' páginas), porém 0 itens extraídos. Texto detectado na página 2: '+(rawPages[1]?.tokens.length||0)+' fragmentos. Se o cartão estiver correto, esta versão ainda não reconhece o formato; não finalize.');else if(!total)alert('Informe o valor total fechado no campo de conciliação antes de concluir.');}
+ catch(e){alert('Não foi possível ler o PDF: '+e.message+'. Se o arquivo for protegido, informe a senha no campo indicado.');}
+}
+
+
+// Gestao da Casa — tabela independente, RLS por auth.uid(); não grava no payload financeiro.
+const HOUSE_ROOMS=['Geral','Sala de TV','Living','Cozinha','Sala de Jantar','Escritório','Dispensa','Quarto de Visitas','Quarto Chico','Quarto Casal','Lavabo','Banheiro','Suite','Corredor','Quintal','Varanda','Garagem'];
+const HOUSE_STATUS={nao_iniciado:'Não Iniciado',stand_by:'Stand by',em_andamento:'Em andamento',concluido:'Concluído',cancelado:'Cancelado'};
+const HOUSE_PRIORITIES=['Urgente','Alta','Média','Baixa'];
+let houseTasks=[],houseLoaded=false,houseError='',houseBusy=false,houseViewMode='lista',houseKanbanGroup='status';
+let houseFilters={status:'todos',room:'todos',priority:'todas',search:''};
+const houseOS=t=>'OS-'+String(t.os_number).padStart(4,'0');
+const houseToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const housePriorityRank=p=>Math.max(0,HOUSE_PRIORITIES.indexOf(p));
+const houseIsOverdue=t=>!!(t.due_date&&t.due_date<houseToday()&&!['concluido','cancelado'].includes(t.status));
+function houseDisplayDate(d){return d?dateBR(d):'Sem prazo'}
+function houseStatusTag(t){const cls={em_andamento:'house-progress',concluido:'house-done',cancelado:'house-cancel'}[t.status]||'';return `<span class="house-tag ${cls}">${HOUSE_STATUS[t.status]||'Não Iniciado'}</span>`}
+function houseVisibleTasks(){let q=houseFilters.search.trim().toLocaleLowerCase('pt-BR');return houseTasks.filter(t=>
+ (houseFilters.status==='todos'||t.status===houseFilters.status)&&
+ (houseFilters.room==='todos'||t.room===houseFilters.room)&&
+ (houseFilters.priority==='todas'||t.priority===houseFilters.priority)&&
+ (!q||[houseOS(t),t.title,t.room,t.notes||'',t.assignee||''].some(x=>String(x).toLocaleLowerCase('pt-BR').includes(q)))
+).sort((a,b)=>
+ ((a.due_date||'9999')<(b.due_date||'9999')?-1:(a.due_date||'9999')>(b.due_date||'9999')?1:0)||
+ housePriorityRank(a.priority)-housePriorityRank(b.priority)||Number(a.os_number)-Number(b.os_number));}
+async function houseLoad(){if(!cloudReady||!cloudClient||!cloudUser)return;
+ if(houseBusy)return;houseBusy=true;houseError='';if(!houseLoaded&&tab==='casa')render();
+ const {data,error}=await cloudClient.from('house_maintenance').select('*').order('os_number',{ascending:false}).limit(1000);
+ houseBusy=false;if(error){houseError=error.message;houseLoaded=false}else{houseTasks=data||[];houseLoaded=true;houseError=''}
+ if(tab==='casa')render();
+}
+function houseMetrics(){
+ return [
+  ['Standby',houseTasks.filter(t=>t.status==='stand_by').length],
+  ['Não iniciadas',houseTasks.filter(t=>t.status==='nao_iniciado').length],
+  ['Em aberto',houseTasks.filter(t=>t.status==='em_andamento').length],
+  ['Concluídas',houseTasks.filter(t=>t.status==='concluido').length],
+  ['Canceladas',houseTasks.filter(t=>t.status==='cancelado').length]
+ ].map(([name,count])=>`<div class="house-metric"><small>${name}</small><b>${count}</b></div>`).join('')}
+function houseCard(t){return `<article class="house-item">
+ <div class="house-top"><b style="font-size:13px;color:#966f37">${houseOS(t)}</b>${houseStatusTag(t)}</div>
+ <h3>${esc(t.title)}</h3>
+ <div class="house-muted"><b>${esc(t.room)}</b> · ${esc(t.priority)} · ${esc(t.assignee||'Não definido')}</div>
+ <div class="house-muted">Prazo: ${houseDisplayDate(t.due_date)} </div>
+ ${t.notes?`<div class="house-muted">${esc(t.notes).replace(/\n/g,' ')}</div>`:''}
+ <div class="house-item-actions"><select aria-label="Situação ${houseOS(t)}" onchange="houseQuickStatus('${t.id}',this.value)" ${houseBusy?'disabled':''}>${Object.entries(HOUSE_STATUS).map(([key,val])=>`<option value="${key}" ${t.status===key?'selected':''}>${val}</option>`).join('')}</select>
+ <button type="button" class="btn" onclick="houseEdit('${t.id}')">Editar</button></div></article>`}
+function houseView(){let filtered=houseVisibleTasks();return `<section class="panel"><div class="house-top"><div><h2>🏠 Gestão da Casa · Manutenções</h2><p class="muted">Backlog de OS independente do financeiro. Numeração automática pelo Supabase e atualização nos seus dispositivos.</p></div><button class="btn main" onclick="houseEdit()">+ Nova OS</button></div>
+ <div class="house-metrics">${houseMetrics()}</div>
+ ${houseError?`<div class="house-error"><b>Não foi possível acessar o cadastro de OS.</b><div>${esc(houseError)}</div><p>Execute o arquivo <code>schema-manutencoes.sql</code> no SQL Editor do projeto Meu Financeiro. O sistema financeiro continua funcionando normalmente.</p></div>`:''}
+ <div class="house-filter"><div class="field"><label>Status</label><select onchange="houseFilter('status',this.value)"><option value="todos">Todos</option>${Object.entries(HOUSE_STATUS).map(([key,val])=>`<option value="${key}" ${houseFilters.status===key?'selected':''}>${val}</option>`).join('')}</select></div>
+ <div class="field"><label>Cômodo</label><select onchange="houseFilter('room',this.value)"><option value="todos">Todos</option>${HOUSE_ROOMS.map(r=>`<option ${r===houseFilters.room?'selected':''}>${esc(r)}</option>`).join('')}</select></div>
+ <div class="field"><label>Prioridade</label><select onchange="houseFilter('priority',this.value)"><option value="todas">Todas</option>${HOUSE_PRIORITIES.map(p=>`<option ${p===houseFilters.priority?'selected':''}>${p}</option>`).join('')}</select></div>
+ <div class="field"><label>Procurar OS ou serviço</label><input id="houseSearch" value="${esc(houseFilters.search)}" placeholder="OS-0001, torneira, sala…" oninput="houseSearchChanged(this.value)"></div></div>
+ <div class="house-toolbar"><button class="btn ${houseViewMode==='lista'?'main':''}" onclick="houseViewMode='lista';render()">Lista</button><button class="btn ${houseViewMode==='kanban'?'main':''}" onclick="houseViewMode='kanban';render()">Kanban</button>${houseViewMode==='kanban'?`<label class="house-muted" for="houseKanbanGroup">Agrupar por</label><select id="houseKanbanGroup" aria-label="Agrupar Kanban por" onchange="houseKanbanGroup=this.value;render()"><option value="status" ${houseKanbanGroup==='status'?'selected':''}>Status</option><option value="prioridade" ${houseKanbanGroup==='prioridade'?'selected':''}>Prioridade</option></select>`:''}<button class="btn" onclick="houseLoad()" ${houseBusy?'disabled':''}>↻ Atualizar</button><span class="house-muted">${filtered.length} OS no filtro</span></div>
+ </section>
+ ${!houseLoaded&&!houseError?'<div class="panel">Carregando ordens de serviço…</div>':houseViewMode==='kanban'?`<div class="house-kanban">${(houseKanbanGroup==='prioridade'?HOUSE_PRIORITIES.map(p=>[p,p]):Object.entries(HOUSE_STATUS)).map(([key,label])=>{const items=filtered.filter(x=>houseKanbanGroup==='prioridade'?x.priority===key:x.status===key);return `<div class="house-lane"><h3>${label} · ${items.length}</h3>${items.map(houseCard).join('')||'<small class="house-muted">Nenhuma OS</small>'}</div>`}).join('')}</div>`:`<div>${filtered.map(houseCard).join('')||'<div class="panel">Nenhuma OS encontrada. Cadastre a primeira manutenção ou ajuste os filtros.</div>'}</div>`}`}
+function houseFilter(key,value){houseFilters[key]=value;render()}
+function houseSearchChanged(value){houseFilters.search=value;const el=document.getElementById('houseSearch');let pos=el?.selectionStart;render();const next=document.getElementById('houseSearch');if(next){next.focus();next.setSelectionRange(pos,pos)}}
+function houseEdit(id){if(!cloudReady)return alert('Entre na sua conta primeiro.');if(houseError)return alert('Configure a tabela de manutenções no Supabase primeiro.');
+ const t=id?houseTasks.find(x=>x.id===id):null;if(id&&!t)return alert('OS não encontrada. Atualize a lista.');
+ document.getElementById('houseDlgTitle').textContent=t?`Editar ${houseOS(t)}`:'Nova ordem de serviço';
+ document.getElementById('houseEditId').value=t?.id||'';
+ document.getElementById('houseTitle').value=t?.title||'';
+ document.getElementById('houseRoom').innerHTML='<option value="">Selecione o cômodo</option>'+HOUSE_ROOMS.map(r=>`<option value="${esc(r)}" ${t?.room===r?'selected':''}>${esc(r)}</option>`).join('');
+ document.getElementById('housePriority').value=t?.priority||'Média';
+ document.getElementById('houseStatus').value=t?.status||'nao_iniciado';
+ document.getElementById('houseAssignee').value=t?.assignee||'Eu';
+ document.getElementById('houseDue').value=t?.due_date||'';
+ document.getElementById('houseNotes').value=t?.notes||'';
+ document.getElementById('houseDlg').showModal();}
+async function houseSubmit(event){event.preventDefault();if(houseBusy)return;
+ const id=document.getElementById('houseEditId').value;
+ const title=document.getElementById('houseTitle').value.trim(),room=document.getElementById('houseRoom').value,
+ priority=document.getElementById('housePriority').value,status=document.getElementById('houseStatus').value,
+ due_date=document.getElementById('houseDue').value||null,assignee=document.getElementById('houseAssignee').value,
+ notes=document.getElementById('houseNotes').value.trim();
+ if(!title||!HOUSE_ROOMS.includes(room)||!HOUSE_PRIORITIES.includes(priority)||!HOUSE_STATUS[status])return alert('Preencha uma descrição e selecione um cômodo válido.');
+ const previous=id?houseTasks.find(t=>t.id===id):null;
+ const values={title,room,priority,status,due_date,assignee,notes,completed_at:status==='concluido'?(previous?.completed_at||new Date().toISOString()):null};
+ houseBusy=true;document.getElementById('houseSaveButton').disabled=true;
+ const result=id?await cloudClient.from('house_maintenance').update(values).eq('id',id).select('*').single():await cloudClient.from('house_maintenance').insert({...values,user_id:cloudUser.id}).select('*').single();
+ houseBusy=false;document.getElementById('houseSaveButton').disabled=false;
+ if(result.error)return alert('Não foi possível salvar a OS: '+result.error.message);
+ document.getElementById('houseDlg').close();
+ const ix=houseTasks.findIndex(t=>t.id===result.data.id);if(ix>=0)houseTasks[ix]=result.data;else houseTasks.unshift(result.data);
+ render();if(!id)alert('Ordem de serviço '+houseOS(result.data)+' criada!');}
+async function houseQuickStatus(id,status){if(houseBusy||!HOUSE_STATUS[status])return;
+ const t=houseTasks.find(x=>x.id===id);if(!t)return;
+ houseBusy=true;const {data,error}=await cloudClient.from('house_maintenance').update({status,completed_at:status==='concluido'?(t.completed_at||new Date().toISOString()):null}).eq('id',id).select('*').single();houseBusy=false;
+ if(error){alert('Erro ao atualizar status: '+error.message);render();return}
+ Object.assign(t,data);render();}
+
 function initCloud(){
  const c=window.MEU_FINANCEIRO_CONFIG||{};
  if(!c.supabaseUrl||!c.supabaseAnonKey){cloudMessage('Falta configurar config.js. Consulte o GUIA_PUBLICACAO.md.');return}
@@ -197,7 +596,7 @@ async function cloudLoad(){if(!cloudUser||!cloudClient)return;cloudReady=false;c
  if(error){cloudMessage('Erro ao ler dados: '+error.message+'. Confira o SQL e as permissões.');return}
  if(data?.payload&&Array.isArray(data.payload.accounts)&&Array.isArray(data.payload.events))state=data.payload;
  else{state=structuredClone(SEED);state.classifications={};let r=await cloudClient.from('finance_data').upsert({user_id:cloudUser.id,payload:state},{onConflict:'user_id'});if(r.error){cloudMessage(r.error.message);return}}
- if(!state.classifications)state.classifications={};cloudReady=true;document.getElementById('cloudGate').hidden=true;render();
+ if(!state.classifications)state.classifications={};if(!state.cardBills)state.cardBills=[];cloudReady=true;document.getElementById('cloudGate').hidden=true;render();if(tab==='casa')houseLoad();
 }
 function cloudSave(){if(!cloudReady||!cloudClient||!cloudUser)return;let snapshot=JSON.parse(JSON.stringify(state)),uid=cloudUser.id;
  saveSequence=saveSequence.then(async()=>{let {error}=await cloudClient.from('finance_data').upsert({user_id:uid,payload:snapshot},{onConflict:'user_id'});if(error){console.error('Falha ao salvar dados na nuvem:',error);alert('Atenção: alterações não foram sincronizadas. Exporte um backup antes de sair. '+error.message)}}).catch(err=>{console.error(err);alert('Falha de sincronização. Exporte um backup antes de sair.')});
